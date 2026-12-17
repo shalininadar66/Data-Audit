@@ -387,10 +387,4 @@ BSc Data Science Student
 
 GitHub: https://github.com/shalininadar66
 
-## License
-
-No license has been specified here. If you intend to let others reuse, modify, or distribute this project, consider adding an appropriate open-source license file to the repository.
-
----
-
 **Data Audit — Understand your data before you build your models.**
