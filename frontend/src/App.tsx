@@ -54,6 +54,7 @@ function App() {
   const [auditResult, setAuditResult] = useState<AnyRecord | null>(null);
   const [isAuditing, setIsAuditing] = useState(false);
   const [auditError, setAuditError] = useState("");
+  const [isDownloadingPdf, setIsDownloadingPdf] = useState(false);
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -145,6 +146,44 @@ function App() {
     setAuditResult(null);
     setAuditError("");
     window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  // Sends the audit result already on screen to the backend and downloads the PDF it returns.
+  const handleDownloadPdf = async () => {
+    if (!auditResult) return;
+
+    setIsDownloadingPdf(true);
+    try {
+      const apiBaseUrl = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
+      const response = await fetch(`${apiBaseUrl}/api/report/pdf`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(auditResult),
+      });
+
+      if (!response.ok) {
+        let detail = "Could not generate the PDF report.";
+        try {
+          detail = (await response.json()).detail || detail;
+        } catch {
+          // keep the default message
+        }
+        throw new Error(detail);
+      }
+
+      const url = URL.createObjectURL(await response.blob());
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `data_audit_report_${(auditResult.dataset?.filename || "dataset").replace(/\.csv$/i, "")}.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    } catch (error) {
+      alert(error instanceof Error ? error.message : "Could not generate the PDF report.");
+    } finally {
+      setIsDownloadingPdf(false);
+    }
   };
 
   const visibleModels = mlTask ? (modelOptions[mlTask] || []) : allModels;
@@ -279,7 +318,7 @@ function App() {
         </>
         ) : (
           <>
-            <div style={{ marginBottom: "18px" }}>
+            <div style={{ marginBottom: "18px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
               <button
                 type="button"
                 onClick={handleBackToAudit}
@@ -294,6 +333,23 @@ function App() {
                 }}
               >
                 ← Back to audit
+              </button>
+              <button
+                type="button"
+                onClick={handleDownloadPdf}
+                disabled={isDownloadingPdf}
+                style={{
+                  border: "1px solid #1d6c68",
+                  background: "#1d6c68",
+                  color: "#ffffff",
+                  padding: "10px 14px",
+                  fontWeight: 700,
+                  fontSize: "13px",
+                  cursor: isDownloadingPdf ? "wait" : "pointer",
+                  opacity: isDownloadingPdf ? 0.7 : 1,
+                }}
+              >
+                {isDownloadingPdf ? "Preparing PDF..." : "Download PDF report"}
               </button>
             </div>
 
@@ -565,5 +621,3 @@ function App() {
 }
 
 export default App;
-
-
