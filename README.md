@@ -75,11 +75,20 @@ The assessment considers relevant dataset characteristics, available target info
 - Provides recommendations related to preprocessing, feature types, target compatibility, and dataset readiness.
 - Can compare the selected task with alternative Machine Learning tasks when enabled.
 
-### 6. Simple Web Interface
+### 6. PDF Audit Report Export
+- Download the completed dataset audit as a PDF directly from the results page.
+- Generates the PDF from the audit result already displayed, so the CSV does not need to be uploaded again.
+- Uses ReportLab on the FastAPI backend to generate the downloadable report.
+- Names the downloaded file using the dataset filename, for example `data_audit_report_sales_data.pdf`.
+
+The backend also provides an upload-and-generate endpoint at `POST /api/audit/pdf`. It accepts a CSV file and the same optional audit context fields as the standard audit endpoint.
+
+### 7. Simple Web Interface
 - Upload and analyse CSV datasets through a browser.
 - Select optional analysis inputs, such as a target column and intended Machine Learning task.
 - View audit results through a structured dashboard.
 - Review scores, statistics, findings, and recommendations without manually writing analysis code.
+- Download the completed audit as a PDF report from the results page.
 
 ## How It Works
 
@@ -90,6 +99,7 @@ The assessment considers relevant dataset characteristics, available target info
 5. **Evaluate suitability:** If task or model information is supplied, the application evaluates the dataset against the implemented suitability criteria.
 6. **Generate results:** The application returns the calculated scores, findings, statistics, and recommendations to the frontend.
 7. **Display:** The frontend presents the audit results in a readable dashboard.
+8. **Export:** The user can select **Download PDF report**. The frontend sends the existing audit-result JSON to `POST /api/report/pdf`; the backend builds the PDF with ReportLab and returns it as a downloadable file.
 
 ## Technology Stack
 
@@ -98,7 +108,8 @@ The assessment considers relevant dataset characteristics, available target info
 | Frontend | React, TypeScript, Vite |
 | Backend | Python, FastAPI |
 | Data Processing | Pandas, NumPy |
-| API Communication | HTTP, JSON, multipart file uploads |
+| PDF Generation | ReportLab |
+| API Communication | HTTP, JSON, multipart file uploads and JSON report submission |
 | Frontend Deployment | Vercel |
 | Backend Deployment | Render |
 | Version Control | Git, GitHub |
@@ -134,6 +145,14 @@ The assessment considers relevant dataset characteristics, available target info
                    |
                    v
             Frontend Dashboard
+                   |
+            PDF export request
+                   |
+                   v
+            ReportLab PDF Builder
+                   |
+                   v
+            Downloadable PDF Report
 ```
 
 ## Installation and Local Setup
@@ -237,6 +256,15 @@ https://data-audit-co27.onrender.com/
 
 The frontend communicates with the backend through the configured `VITE_API_URL` environment variable. For a production deployment, this variable must point to the deployed backend URL, and the backend must allow requests from the deployed frontend origin.
 
+### PDF report endpoints
+
+| Endpoint | Method | Purpose |
+|---|---|---|
+| `/api/report/pdf` | POST | Converts the JSON result returned by `/api/audit` into a downloadable PDF. This is the endpoint used by the results-page download button. |
+| `/api/audit/pdf` | POST | Accepts a CSV upload and optional audit context fields, runs the audit, and returns the generated PDF directly. |
+
+The PDF response uses the `application/pdf` content type and an attachment filename derived from the dataset name.
+
 ## Scoring Methodology
 
 ### Dataset Quality Score
@@ -301,7 +329,7 @@ Potential future improvements include:
 - Support for additional data formats, such as Excel and Parquet.
 - More configurable domain-specific validation rules.
 - Advanced leakage checks based on train-test overlap and temporal validation.
-- Downloadable audit reports in PDF and CSV formats.
+- Downloadable audit reports in additional formats, such as CSV.
 - Additional explainability for scores and recommendations.
 - More comprehensive model evaluation workflows.
 - Enhanced handling of large datasets.
