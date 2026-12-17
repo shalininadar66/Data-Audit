@@ -1,10 +1,20 @@
 from io import BytesIO
 from math import log2
 import re
+from datetime import datetime
 from typing import Any
+from xml.sax.saxutils import escape as _xml_escape
 import pandas as pd
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import Body, FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import StreamingResponse
+from reportlab.lib import colors
+from reportlab.lib.enums import TA_CENTER
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.lib.units import mm
+from reportlab.platypus import BaseDocTemplate, CondPageBreak, Frame, PageBreak, PageTemplate, Paragraph, Spacer, Table, TableStyle
+from reportlab.platypus.tableofcontents import TableOfContents
 app = FastAPI(title='Data Audit API', description='Dataset quality, leakage, task and model readiness audit', version='1.1.0')
 app.add_middleware(
     CORSMiddleware,
@@ -972,3 +982,467 @@ async def audit_dataset(file: UploadFile=File(...), target: str=Form(''), task: 
     if suggested:
         scope.append('Model suggestions')
     return {'status': 'success', 'audit_scope': scope, 'dataset': {'filename': file.filename, 'rows': s['rows'], 'columns': s['columns'], 'column_names': df.columns.tolist(), 'data_types': s['data_types']}, 'quality': {'score': q['score'], 'classification': q.get('classification'), 'classification_description': q.get('classification_description'), 'classification_bands': q.get('classification_bands'), 'method': q['method'], 'formula': q['formula'], 'parameters': q['parameters'], 'checked_for': q['checked_for'], 'duplicate_rows': s['duplicate_rows'], 'duplicate_percentage': s['duplicate_percentage'], 'columns_with_missing_values': s['missing_columns'], 'constant_columns': s['constant_columns'], 'numeric_columns': s['numeric_columns'], 'categorical_columns': s['categorical_columns'], 'date_like_columns': s['date_like_columns'], 'id_like_columns': s['id_like_columns'], 'high_cardinality_columns': s['high_cardinality_columns'], 'outliers': s['outlier_counts'], 'quality_details': q.get('details', {})}, 'missing_values': {'counts': s['missing_counts'], 'percentages': s['missing_percentages']}, 'column_details': column_details(df, s), 'target': tinfo, 'task': {'provided': bool(task), 'value': task or None}, 'task_analysis': task_info, 'model': {'provided': bool(model), 'value': model or None}, 'model_analysis': model_info, 'intended_use': intended_use or None, 'description': description or None, 'context_analysis': context_info, 'leakage': leakage, 'suggested_models': suggested, 'final_assessment': final}
+
+
+# ---------------------------------------------------------------------------
+# PDF REPORT EXPORT (new)
+# ---------------------------------------------------------------------------
+# Builds the PDF from the same report dict that /api/audit returns.
+
+_PDF_PAGE_W, _PDF_PAGE_H = A4
+_PDF_MARGIN = 18 * mm
+_PDF_CONTENT_W = _PDF_PAGE_W - 2 * _PDF_MARGIN
+_PDF_NAVY = colors.HexColor('#1F3A5F')
+_PDF_LIGHT = colors.HexColor('#F2F5F9')
+_PDF_GRID = colors.HexColor('#C9D1DC')
+_PDF_MUTED = colors.HexColor('#5B6675')
+
+_PDF_STYLES = {
+    'title': ParagraphStyle('PdfTitle', fontName='Helvetica-Bold', fontSize=28, leading=34, textColor=_PDF_NAVY, alignment=TA_CENTER, spaceAfter=10),
+    'subtitle': ParagraphStyle('PdfSubtitle', fontName='Helvetica', fontSize=13, leading=18, textColor=_PDF_MUTED, alignment=TA_CENTER, spaceAfter=6),
+    'toc_title': ParagraphStyle('PdfTocTitle', fontName='Helvetica-Bold', fontSize=20, leading=24, textColor=_PDF_NAVY, spaceAfter=14),
+    'H1': ParagraphStyle('H1', fontName='Helvetica-Bold', fontSize=16, leading=20, textColor=_PDF_NAVY, spaceBefore=14, spaceAfter=8),
+    'H2': ParagraphStyle('H2', fontName='Helvetica-Bold', fontSize=12, leading=15, textColor=colors.HexColor('#2F5D8C'), spaceBefore=10, spaceAfter=5),
+    'body': ParagraphStyle('PdfBody', fontName='Helvetica', fontSize=9.5, leading=13, spaceAfter=5),
+    'note': ParagraphStyle('PdfNote', fontName='Helvetica-Oblique', fontSize=9, leading=12, textColor=_PDF_MUTED, spaceAfter=5),
+    'cell': ParagraphStyle('PdfCell', fontName='Helvetica', fontSize=8.2, leading=10.4),
+    'cell_bold': ParagraphStyle('PdfCellBold', fontName='Helvetica-Bold', fontSize=8.2, leading=10.4),
+    'th': ParagraphStyle('PdfTh', fontName='Helvetica-Bold', fontSize=8.2, leading=10.4, textColor=colors.white),
+    'bullet': ParagraphStyle('PdfBullet', fontName='Helvetica', fontSize=9.5, leading=13, leftIndent=14, bulletIndent=2, spaceAfter=3),
+}
+
+
+def _pdf_fmt(value: Any) -> str:
+    if value is None or value == '':
+        return '-'
+    if isinstance(value, bool):
+        return 'Yes' if value else 'No'
+    if isinstance(value, float):
+        return f'{value:,.2f}'.rstrip('0').rstrip('.') if value % 1 else f'{int(value):,}'
+    if isinstance(value, int):
+        return f'{value:,}'
+    if isinstance(value, (list, tuple, set)):
+        return ', '.join(str(v) for v in value) if value else '-'
+    return str(value)
+
+
+def _pdf_cell(value: Any, style: str = 'cell') -> Paragraph:
+    return Paragraph(_xml_escape(_pdf_fmt(value)), _PDF_STYLES[style])
+
+
+def _pdf_para(text: Any, style: str = 'body') -> Paragraph:
+    return Paragraph(_xml_escape(_pdf_fmt(text)), _PDF_STYLES[style])
+
+
+def _pdf_table_style(extra: list) -> TableStyle:
+    return TableStyle(extra + [
+        ('GRID', (0, 0), (-1, -1), 0.4, _PDF_GRID),
+        ('VALIGN', (0, 0), (-1, -1), 'TOP'),
+        ('LEFTPADDING', (0, 0), (-1, -1), 5),
+        ('RIGHTPADDING', (0, 0), (-1, -1), 5),
+        ('TOPPADDING', (0, 0), (-1, -1), 3.5),
+        ('BOTTOMPADDING', (0, 0), (-1, -1), 3.5),
+    ])
+
+
+def _pdf_grid(headers: list[str], rows: list[list[Any]], widths: list[float]) -> Table:
+    data = [[Paragraph(_xml_escape(h), _PDF_STYLES['th']) for h in headers]]
+    for row in rows:
+        data.append([_pdf_cell(c) for c in row])
+    total = float(sum(widths))
+    col_widths = [_PDF_CONTENT_W * w / total for w in widths]
+    table = Table(data, colWidths=col_widths, repeatRows=1)
+    table.setStyle(_pdf_table_style([('BACKGROUND', (0, 0), (-1, 0), _PDF_NAVY), ('ROWBACKGROUNDS', (0, 1), (-1, -1), [colors.white, _PDF_LIGHT])]))
+    return table
+
+
+def _pdf_kv(pairs: list[tuple[str, Any]]) -> Table:
+    data = [[_pdf_cell(k, 'cell_bold'), _pdf_cell(v)] for k, v in pairs]
+    table = Table(data, colWidths=[_PDF_CONTENT_W * 0.30, _PDF_CONTENT_W * 0.70])
+    table.setStyle(_pdf_table_style([('BACKGROUND', (0, 0), (0, -1), _PDF_LIGHT)]))
+    return table
+
+
+class _AuditReportDoc(BaseDocTemplate):
+    def __init__(self, buffer, title: str, **kwargs):
+        super().__init__(buffer, pagesize=A4, leftMargin=_PDF_MARGIN, rightMargin=_PDF_MARGIN, topMargin=22 * mm, bottomMargin=18 * mm, title=title, author='Data Audit', **kwargs)
+        frame = Frame(self.leftMargin, self.bottomMargin, self.width, self.height, id='main')
+        self.addPageTemplates([PageTemplate(id='report', frames=[frame], onPage=self._decorate_page)])
+
+    def _decorate_page(self, canvas, doc):
+        if doc.page == 1:
+            return
+        canvas.saveState()
+        canvas.setFont('Helvetica', 8)
+        canvas.setFillColor(_PDF_MUTED)
+        canvas.drawString(_PDF_MARGIN, _PDF_PAGE_H - 12 * mm, 'Data Audit Report')
+        canvas.setStrokeColor(_PDF_GRID)
+        canvas.line(_PDF_MARGIN, _PDF_PAGE_H - 14 * mm, _PDF_PAGE_W - _PDF_MARGIN, _PDF_PAGE_H - 14 * mm)
+        canvas.line(_PDF_MARGIN, 14 * mm, _PDF_PAGE_W - _PDF_MARGIN, 14 * mm)
+        canvas.drawString(_PDF_MARGIN, 9.5 * mm, 'Rule-based screening results; not a guarantee of data correctness.')
+        canvas.drawRightString(_PDF_PAGE_W - _PDF_MARGIN, 9.5 * mm, f'Page {doc.page}')
+        canvas.restoreState()
+
+    def afterFlowable(self, flowable):
+        if isinstance(flowable, Paragraph) and flowable.style.name in ('H1', 'H2'):
+            level = 0 if flowable.style.name == 'H1' else 1
+            text = flowable.getPlainText()
+            self.canv.bookmarkPage(text)  # heading text is unique because headings are numbered
+            self.canv.addOutlineEntry(text, text, level, closed=False)
+            self.notify('TOCEntry', (level, text, self.page, text))
+
+
+def build_audit_pdf(report: dict[str, Any]) -> bytes:
+    dataset = report.get('dataset') or {}
+    quality = report.get('quality') or {}
+    target = report.get('target') or {}
+    leakage = report.get('leakage') or {}
+    task_info = report.get('task_analysis') or {}
+    model_info = report.get('model_analysis') or {}
+    context_info = report.get('context_analysis') or {}
+    final = report.get('final_assessment') or {}
+    suggested = report.get('suggested_models') or []
+    filename = dataset.get('filename') or 'dataset.csv'
+
+    section = {'n': 0, 'sub': 0}
+
+    def h1(text: str) -> list[Any]:
+        section['n'] += 1
+        section['sub'] = 0
+        return [CondPageBreak(60 * mm), Paragraph(f"{section['n']}. {_xml_escape(text)}", _PDF_STYLES['H1'])]
+
+    def h2(text: str) -> Paragraph:
+        section['sub'] += 1
+        return Paragraph(f"{section['n']}.{section['sub']} {_xml_escape(text)}", _PDF_STYLES['H2'])
+
+    def bullets(items: list[Any], numbered: bool = False) -> list[Paragraph]:
+        out = []
+        for i, item in enumerate(items, 1):
+            out.append(Paragraph(_xml_escape(_pdf_fmt(item)), _PDF_STYLES['bullet'], bulletText=f'{i}.' if numbered else '\u2022'))
+        return out
+
+    def findings_table(findings: list[dict[str, Any]]) -> list[Any]:
+        if not findings:
+            return [_pdf_para('No findings were recorded for this section.', 'note')]
+        rows = [[f.get('severity', '-'), f.get('type', '-'), f.get('column', '-'), f.get('metric', '-'), f.get('message', '-')] for f in findings]
+        return [_pdf_grid(['Severity', 'Type', 'Column', 'Metric', 'Message'], rows, [9, 14, 12, 15, 50])]
+
+    def parameters_table(params: list[dict[str, Any]], with_deduction: bool = False, with_status: bool = False) -> Table:
+        headers = ['Parameter', 'Weight']
+        widths = [22, 8]
+        if with_deduction:
+            headers.append('Deduction')
+            widths.append(10)
+        headers.append('Points awarded')
+        widths.append(11)
+        if with_status:
+            headers.append('Status')
+            widths.append(12)
+        headers.append('Metric')
+        widths.append(40)
+        rows = []
+        for p in params:
+            row = [p.get('parameter'), p.get('weight')]
+            if with_deduction:
+                row.append(p.get('deduction'))
+            row.append(p.get('points_awarded'))
+            if with_status:
+                row.append(p.get('status'))
+            row.append(p.get('metric'))
+            rows.append(row)
+        return _pdf_grid(headers, rows, widths)
+
+    story: list[Any] = []
+
+    def add_findings(items: list[dict[str, Any]]) -> None:
+        story.append(h2('Findings'))
+        story.extend(findings_table(items))
+
+    def add_recs(items: list[Any]) -> None:
+        if items:
+            story.append(h2('Recommendations'))
+            story.extend(bullets(items))
+
+    # ---- Cover page -------------------------------------------------------
+    story.append(Spacer(1, 60 * mm))
+    story.append(Paragraph('Data Audit Report', _PDF_STYLES['title']))
+    story.append(Paragraph('Dataset quality, leakage, task and model readiness', _PDF_STYLES['subtitle']))
+    story.append(Spacer(1, 14 * mm))
+    story.append(_pdf_kv([
+        ('Dataset file', filename),
+        ('Rows / columns', f"{_pdf_fmt(dataset.get('rows'))} / {_pdf_fmt(dataset.get('columns'))}"),
+        ('Overall status', final.get('status')),
+        ('Quality score', f"{quality.get('score', '-')}/100 ({quality.get('classification', '-')})"),
+        ('Generated', datetime.now().strftime('%d %B %Y, %H:%M')),
+    ]))
+    story.append(PageBreak())
+
+    # ---- Table of contents -----------------------------------------------
+    story.append(Paragraph('Table of Contents', _PDF_STYLES['toc_title']))
+    toc = TableOfContents()
+    toc.dotsMinLevel = 0
+    toc.levelStyles = [
+        ParagraphStyle('TOC1', fontName='Helvetica-Bold', fontSize=10.5, leading=16, leftIndent=0, firstLineIndent=0, spaceBefore=4),
+        ParagraphStyle('TOC2', fontName='Helvetica', fontSize=9.5, leading=13, leftIndent=16, firstLineIndent=0, textColor=_PDF_MUTED),
+    ]
+    story.append(toc)
+    story.append(PageBreak())
+
+    # ---- 1. Executive summary --------------------------------------------
+    story.extend(h1('Executive Summary'))
+    story.append(_pdf_kv([
+        ('Overall status', final.get('status')),
+        ('Quality classification', final.get('quality_classification')),
+    ]))
+    story.append(Spacer(1, 4))
+    story.append(_pdf_para(final.get('summary')))
+    story.append(h2('Score overview'))
+    score_rows = [['Dataset quality', f"{quality.get('score', '-')}/100", quality.get('classification')]]
+    score_rows.append(['Leakage risk index (lower is better)', f"{leakage.get('score', '-')}/100", leakage.get('status')])
+    if task_info.get('provided'):
+        score_rows.append(['Task suitability', f"{task_info.get('score')}/100", task_info.get('status')])
+    if model_info.get('provided'):
+        score_rows.append(['Model suitability', f"{model_info.get('score')}/100", model_info.get('status')])
+    if context_info.get('provided'):
+        score_rows.append(['Context alignment', f"{context_info.get('score')}/100", 'Context supplied'])
+    story.append(_pdf_grid(['Component', 'Score', 'Status'], score_rows, [40, 15, 45]))
+
+    # ---- 2. Dataset overview ---------------------------------------------
+    story.extend(h1('Dataset Overview'))
+    story.append(_pdf_kv([
+        ('File name', filename),
+        ('Rows', dataset.get('rows')),
+        ('Columns', dataset.get('columns')),
+        ('Audit scope', report.get('audit_scope')),
+        ('Selected task', (report.get('task') or {}).get('value')),
+        ('Selected model', (report.get('model') or {}).get('value')),
+        ('Intended use', report.get('intended_use')),
+        ('Description', report.get('description')),
+    ]))
+    story.append(h2('Columns and data types'))
+    types = dataset.get('data_types') or {}
+    col_rows = [[i, c, types.get(c, '-')] for i, c in enumerate(dataset.get('column_names') or [], 1)]
+    story.append(_pdf_grid(['#', 'Column', 'Data type'], col_rows, [8, 60, 32]) if col_rows else _pdf_para('No column information available.', 'note'))
+
+    # ---- 3. Data quality --------------------------------------------------
+    story.extend(h1('Data Quality'))
+    story.append(_pdf_kv([
+        ('Quality score', f"{quality.get('score', '-')}/100"),
+        ('Classification', quality.get('classification')),
+        ('Interpretation', quality.get('classification_description')),
+    ]))
+    story.append(h2('Scoring method'))
+    story.append(_pdf_para(quality.get('method')))
+    story.append(_pdf_para(quality.get('formula'), 'note'))
+    story.append(h2('Score breakdown'))
+    story.append(parameters_table(quality.get('parameters') or [], with_deduction=True))
+    story.append(h2('Classification bands'))
+    bands = [[f"{b.get('minimum')} - {b.get('maximum')}", b.get('label')] for b in (quality.get('classification_bands') or [])]
+    if bands:
+        story.append(_pdf_grid(['Score range', 'Label'], bands, [30, 70]))
+    story.append(h2('Structural findings'))
+    story.append(_pdf_kv([
+        ('Duplicate rows', f"{_pdf_fmt(quality.get('duplicate_rows'))} ({_pdf_fmt(quality.get('duplicate_percentage'))}%)"),
+        ('Columns with missing values', quality.get('columns_with_missing_values')),
+        ('Constant columns', quality.get('constant_columns')),
+        ('ID-like columns', quality.get('id_like_columns')),
+        ('High-cardinality columns', quality.get('high_cardinality_columns')),
+        ('Numeric columns', quality.get('numeric_columns')),
+        ('Categorical columns', quality.get('categorical_columns')),
+        ('Date-like columns', quality.get('date_like_columns')),
+    ]))
+    details = quality.get('quality_details') or {}
+    invalid = [[c, n] for c, n in (details.get('invalid_numeric_values') or {}).items() if n]
+    whitespace = [[c, n] for c, n in (details.get('whitespace_inconsistent_cells') or {}).items() if n]
+    range_rows = [[c, f"{_pdf_fmt(v.get('minimum'))} to {_pdf_fmt(v.get('maximum'))}", v.get('checked_values'), v.get('out_of_range_values'), f"{_pdf_fmt(v.get('percentage_of_parsed_values'))}%"] for c, v in (details.get('range_violations') or {}).items()]
+    story.append(h2('Validity details'))
+    if invalid:
+        story.append(_pdf_para('Non-numeric values found in numeric-like columns:', 'body'))
+        story.append(_pdf_grid(['Column', 'Invalid values'], invalid, [70, 30]))
+        story.append(Spacer(1, 6))
+    if whitespace:
+        story.append(_pdf_para('Text cells with leading/trailing whitespace:', 'body'))
+        story.append(_pdf_grid(['Column', 'Affected cells'], whitespace, [70, 30]))
+        story.append(Spacer(1, 6))
+    if range_rows:
+        story.append(_pdf_para('Range checks on recognised columns:', 'body'))
+        story.append(_pdf_grid(['Column', 'Allowed range', 'Checked', 'Out of range', '% of parsed'], range_rows, [24, 22, 16, 18, 20]))
+    if not (invalid or whitespace or range_rows):
+        story.append(_pdf_para('No invalid numeric values, whitespace inconsistencies or range checks were recorded.', 'note'))
+
+    # ---- 4. Missing values ------------------------------------------------
+    story.extend(h1('Missing Values'))
+    mv = report.get('missing_values') or {}
+    mv_counts = mv.get('counts') or {}
+    mv_pcts = mv.get('percentages') or {}
+    mv_rows = sorted(([c, n, mv_pcts.get(c, 0)] for c, n in mv_counts.items() if n), key=lambda r: r[1], reverse=True)
+    if mv_rows:
+        story.append(_pdf_para(f'{len(mv_rows)} column(s) contain missing values, listed from most to least affected.'))
+        story.append(_pdf_grid(['Column', 'Missing count', 'Missing %'], [[c, n, f'{p}%'] for c, n, p in mv_rows], [55, 22, 23]))
+    else:
+        story.append(_pdf_para('No missing values were detected in any column.'))
+
+    # ---- 5. Column details -----------------------------------------------
+    story.extend(h1('Column-Level Statistics'))
+    cd_rows = []
+    for c in report.get('column_details') or []:
+        flags = [label for key, label in (('is_constant', 'constant'), ('is_id_like', 'ID-like'), ('is_high_cardinality', 'high-card.'), ('is_date_like', 'date-like')) if c.get(key)]
+        cd_rows.append([c.get('column'), c.get('dtype'), f"{_pdf_fmt(c.get('missing_count'))} ({_pdf_fmt(c.get('missing_percentage'))}%)", f"{_pdf_fmt(c.get('unique_count'))} ({_pdf_fmt(c.get('unique_percentage'))}%)", f"{_pdf_fmt(c.get('outlier_count'))} ({_pdf_fmt(c.get('outlier_percentage'))}%)", flags, c.get('sample_values')])
+    story.append(_pdf_grid(['Column', 'Type', 'Missing', 'Unique', 'Outliers', 'Flags', 'Sample values'], cd_rows, [13, 8, 12, 13, 12, 11, 31]) if cd_rows else _pdf_para('No column statistics available.', 'note'))
+
+    # ---- 6. Target analysis ----------------------------------------------
+    story.extend(h1('Target Analysis'))
+    t = target.get('analysis') or {}
+    if not target.get('provided'):
+        story.append(_pdf_para('No target column was supplied, so target-specific analysis was not performed.'))
+    elif not target.get('exists'):
+        story.append(_pdf_para(t.get('message') or 'The supplied target column was not found.'))
+    else:
+        story.append(_pdf_kv([
+            ('Target column', t.get('column')),
+            ('Data type', t.get('type')),
+            ('Inferred type', t.get('inferred_type')),
+            ('Suggested task', t.get('suggested_task')),
+            ('Selected task', t.get('selected_task')),
+            ('Unique values', t.get('unique_values')),
+            ('Missing values', f"{_pdf_fmt(t.get('missing_values'))} ({_pdf_fmt(t.get('missing_percentage'))}%)"),
+            ('Numeric parse rate', None if t.get('numeric_parse_rate') is None else f"{t.get('numeric_parse_rate')}%"),
+            ('Class count', t.get('class_count')),
+            ('Largest class share', None if t.get('largest_class_percentage') is None else f"{t.get('largest_class_percentage')}%"),
+            ('Smallest class share', None if t.get('smallest_class_percentage') is None else f"{t.get('smallest_class_percentage')}%"),
+            ('Imbalance ratio', t.get('imbalance_ratio')),
+        ]))
+
+    # ---- 7. Leakage screening --------------------------------------------
+    story.extend(h1('Leakage Screening'))
+    story.append(_pdf_kv([
+        ('Leakage risk index', f"{leakage.get('score', '-')}/100"),
+        ('Scale', leakage.get('scale')),
+        ('Status', leakage.get('status')),
+        ('Scope', leakage.get('scope')),
+        ('Checks performed', leakage.get('checks')),
+        ('Summary', leakage.get('summary')),
+    ]))
+    comp = leakage.get('score_components') or {}
+    if comp:
+        story.append(h2('Score components'))
+        story.append(_pdf_grid(['Component', 'Value'], [[k.replace('_', ' ').capitalize(), v] for k, v in comp.items()], [40, 60]))
+    add_findings(leakage.get('findings') or [])
+
+    # ---- 8. Task suitability ---------------------------------------------
+    story.extend(h1('ML Task Suitability'))
+    if not task_info.get('provided'):
+        story.append(_pdf_para('No ML task was selected, so task suitability was not scored.'))
+    else:
+        story.append(_pdf_kv([
+            ('Selected task', TASK_DISPLAY.get(task_info.get('task'), task_info.get('task'))),
+            ('Score', f"{task_info.get('score')}/100"),
+            ('Status', task_info.get('status')),
+            ('Target required', task_info.get('target_required')),
+            ('Target available', task_info.get('target_available')),
+            ('Summary', task_info.get('summary')),
+        ]))
+        story.append(h2('Score breakdown'))
+        story.append(parameters_table(task_info.get('parameters') or [], with_status=True))
+        add_findings(task_info.get('findings') or [])
+        add_recs(task_info.get('recommendations'))
+        comparisons = task_info.get('task_comparisons') or []
+        if comparisons:
+            story.append(h2('Alternative task comparison'))
+            story.append(_pdf_grid(['Task', 'Score', 'Status'], [[c.get('display'), f"{c.get('score')}/100", c.get('status')] for c in comparisons], [35, 15, 50]))
+        if task_info.get('better_task'):
+            story.append(Spacer(1, 6))
+            story.append(_pdf_para(task_info['better_task'].get('message'), 'note'))
+
+    # ---- 9. Model suitability --------------------------------------------
+    story.extend(h1('Model Suitability'))
+    if not model_info.get('provided'):
+        story.append(_pdf_para('No model was selected, so model suitability was not scored.'))
+    else:
+        story.append(_pdf_kv([
+            ('Selected model', model_info.get('model')),
+            ('Task implied by model', model_info.get('inferred_task')),
+            ('Effective task', model_info.get('effective_task')),
+            ('Score', f"{model_info.get('score')}/100"),
+            ('Status', model_info.get('status')),
+            ('Summary', model_info.get('summary')),
+        ]))
+        story.append(h2('Score breakdown'))
+        story.append(parameters_table(model_info.get('parameters') or [], with_status=True))
+        add_findings(model_info.get('findings') or [])
+        add_recs(model_info.get('recommendations'))
+
+    # ---- 10. Context analysis --------------------------------------------
+    story.extend(h1('Intended-Use Context'))
+    if not context_info.get('provided'):
+        story.append(_pdf_para('No intended use or dataset description was supplied.'))
+    else:
+        ctx = context_info.get('context') or {}
+        story.append(_pdf_kv([
+            ('Context score', f"{context_info.get('score')}/100"),
+            ('Intended use', ctx.get('intended_use')),
+            ('Description', ctx.get('description')),
+            ('Summary', context_info.get('summary')),
+        ]))
+        add_findings(context_info.get('findings') or [])
+        add_recs(context_info.get('recommendations'))
+
+    # ---- 11. Suggested models --------------------------------------------
+    story.extend(h1('Suggested Task and Model Combinations'))
+    if suggested:
+        story.append(_pdf_para('Candidates are scored across all supported ML task families (combined score = 55% task fit + 45% model fit).'))
+        sug_rows = [[i, ('Best' if m.get('is_best') else ''), TASK_DISPLAY.get(m.get('task'), m.get('task')), m.get('model'), m.get('task_score'), m.get('model_score'), m.get('score')] for i, m in enumerate(suggested, 1)]
+        story.append(_pdf_grid(['Rank', 'Pick', 'Task', 'Model', 'Task fit', 'Model fit', 'Combined'], sug_rows, [7, 8, 22, 29, 11, 11, 12]))
+        story.append(h2('Rationale'))
+        for i, m in enumerate(suggested, 1):
+            story.append(Paragraph(f"<b>{i}. {_xml_escape(_pdf_fmt(m.get('model')))}:</b> {_xml_escape(_pdf_fmt(m.get('reason')))}", _PDF_STYLES['bullet']))
+    else:
+        story.append(_pdf_para('No suggestions were generated.'))
+
+    # ---- 12. Final assessment --------------------------------------------
+    story.extend(h1('Final Assessment'))
+    story.append(_pdf_kv([
+        ('Overall status', final.get('status')),
+        ('Quality classification', final.get('quality_classification')),
+        ('Interpretation', final.get('quality_classification_description')),
+    ]))
+    story.append(Spacer(1, 4))
+    story.append(_pdf_para(final.get('summary')))
+    story.append(h2('Key findings'))
+    story.extend(findings_table(final.get('findings') or []))
+    story.append(h2('Recommendations'))
+    recs = final.get('recommendations') or []
+    story.extend(bullets(recs, numbered=True) if recs else [_pdf_para('No specific recommendations were generated.', 'note')])
+
+    buffer = BytesIO()
+    doc = _AuditReportDoc(buffer, title=f'Data Audit Report - {filename}')
+    doc.multiBuild(story)
+    return buffer.getvalue()
+
+
+def _pdf_response(report: dict[str, Any], filename: str) -> StreamingResponse:
+    try:
+        pdf_bytes = build_audit_pdf(report)
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f'Unable to generate the PDF report. Details: {exc}')
+    base = re.sub(r'[^A-Za-z0-9_.-]+', '_', (filename or 'dataset').rsplit('.', 1)[0]).strip('_') or 'dataset'
+    return StreamingResponse(
+        BytesIO(pdf_bytes),
+        media_type='application/pdf',
+        headers={'Content-Disposition': f'attachment; filename="data_audit_report_{base}.pdf"'},
+    )
+
+
+@app.post('/api/audit/pdf')
+async def audit_dataset_pdf(file: UploadFile=File(...), target: str=Form(''), task: str=Form(''), model: str=Form(''), intended_use: str=Form(''), description: str=Form('')):
+    """Upload a CSV with the same form fields as /api/audit and receive the full report as a PDF."""
+    report = await audit_dataset(file=file, target=target, task=task, model=model, intended_use=intended_use, description=description)
+    return _pdf_response(report, file.filename or 'dataset.csv')
+
+
+@app.post('/api/report/pdf')
+def report_to_pdf(report: dict[str, Any]=Body(...)):
+    """Send the JSON already returned by /api/audit and receive it as a PDF (no re-upload needed)."""
+    if report.get('status') != 'success' or 'quality' not in report:
+        raise HTTPException(status_code=400, detail='Body must be the JSON report returned by /api/audit.')
+    return _pdf_response(report, (report.get('dataset') or {}).get('filename') or 'dataset.csv')
