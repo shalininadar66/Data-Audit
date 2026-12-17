@@ -171,25 +171,14 @@ function App() {
         throw new Error(detail);
       }
 
-      const pdfBlob = await response.blob();
-      if (!pdfBlob.size) {
-        throw new Error("The server returned an empty PDF file.");
-      }
-
-      const url = URL.createObjectURL(pdfBlob);
+      const url = URL.createObjectURL(await response.blob());
       const link = document.createElement("a");
-      const safeFilename = String(auditResult.dataset?.filename || "dataset")
-        .replace(/\.csv$/i, "")
-        .replace(/[^a-z0-9._-]+/gi, "_");
-
       link.href = url;
-      link.download = `data_audit_report_${safeFilename}.pdf`;
+      link.download = `data_audit_report_${(auditResult.dataset?.filename || "dataset").replace(/\.csv$/i, "")}.pdf`;
       document.body.appendChild(link);
       link.click();
       link.remove();
-
-      // Delay revocation so the browser has time to start the download.
-      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      URL.revokeObjectURL(url);
     } catch (error) {
       alert(error instanceof Error ? error.message : "Could not generate the PDF report.");
     } finally {
@@ -349,8 +338,6 @@ function App() {
                 type="button"
                 onClick={handleDownloadPdf}
                 disabled={isDownloadingPdf}
-                aria-label="Download the dataset audit report as a PDF"
-                title="Generate and download the PDF report"
                 style={{
                   border: "1px solid #1d6c68",
                   background: "#1d6c68",
@@ -515,14 +502,9 @@ function App() {
               <div className="result-panel">
                 <div className="result-panel-header">
                   <div><h3>ML task suitability</h3><p>Dataset fit for the selected or inferred machine-learning task.</p></div>
-                  <span className="status-badge">{r.task_analysis.score}/100 · {r.task_analysis.status}</span>
+                  <span className="status-badge">{r.task_analysis.score}/100</span>
                 </div>
                 <p className="analysis-summary">{r.task_analysis.summary}</p>
-                <p className="analysis-summary">
-                  <strong>Target requirement:</strong> {r.task_analysis.target_requirement_note || (r.task_analysis.target_required ? "This task normally requires a target column." : "A target column is not required for this task.")}
-                  {" "}<strong>Target supplied:</strong> {r.task_analysis.target_available ? "Yes" : "No"}.
-                  {r.task_analysis.usable_numeric_features !== undefined && <> <strong>Usable features:</strong> {r.task_analysis.usable_numeric_features} numeric and {r.task_analysis.usable_categorical_features} categorical.</>}
-                </p>
                 {r.task_analysis.findings.map((f: AnyRecord, i: number) => <div className={severityClass(f.severity)} key={`${f.type || "task"}-${i}`}>{f.message}</div>)}
                 {r.task_analysis.recommendations.map((x: string) => <p className="recommendation-text" key={x}>{x}</p>)}
               </div>
@@ -532,7 +514,7 @@ function App() {
               <div className="result-panel">
                 <div className="result-panel-header">
                   <div><h3>Model suitability</h3><p>Rated against the dataset, selected task and target when available.</p></div>
-                  <span className="status-badge">{r.model_analysis.score}/100 · {r.model_analysis.status}</span>
+                  <span className="status-badge">{r.model_analysis.score}/100</span>
                 </div>
                 <p className="analysis-summary">
                   <strong>{r.model.value}</strong>: {r.model_analysis.summary} The current evidence gives this model a <strong>{r.model_analysis.score}/100</strong> fit score.
@@ -547,9 +529,6 @@ function App() {
                     </tbody>
                   </table>
                 </div>
-                {r.model_analysis.excluded_feature_columns?.length > 0 && (
-                  <p className="analysis-summary"><strong>Excluded from feature-compatibility counts:</strong> {r.model_analysis.excluded_feature_columns.join(", ")}. These fields are not automatically deleted from your original CSV.</p>
-                )}
                 {r.model_analysis.findings.map((f: AnyRecord, i: number) => <div className={severityClass(f.severity)} key={`${f.type || "model"}-${i}`}>{f.message}</div>)}
                 {r.model_analysis.recommendations.map((x: string) => <p className="recommendation-text" key={x}>{x}</p>)}
               </div>
