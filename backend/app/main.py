@@ -30,10 +30,25 @@ app.add_middleware(
 )
 MODEL_TASK = {'logistic regression': 'classification', 'decision tree': 'classification', 'random forest': 'classification', 'gradient boosting': 'classification', 'xgboost': 'classification', 'support vector machine (svm)': 'classification', 'k-nearest neighbors (knn)': 'classification', 'naive bayes': 'classification', 'adaboost': 'classification', 'extra trees': 'classification', 'linear regression': 'regression', 'ridge regression': 'regression', 'lasso regression': 'regression', 'elastic net': 'regression', 'decision tree regressor': 'regression', 'random forest regressor': 'regression', 'gradient boosting regressor': 'regression', 'xgboost regressor': 'regression', 'support vector regression (svr)': 'regression', 'k-nearest neighbors regressor': 'regression', 'k-means': 'clustering', 'hierarchical clustering': 'clustering', 'dbscan': 'clustering', 'gaussian mixture model': 'clustering', 'mean shift': 'clustering', 'spectral clustering': 'clustering', 'arima': 'time-series', 'sarima': 'time-series', 'exponential smoothing': 'time-series', 'prophet': 'time-series', 'random forest (forecasting)': 'time-series', 'xgboost (forecasting)': 'time-series', 'lstm': 'time-series', 'isolation forest': 'anomaly', 'local outlier factor': 'anomaly', 'one-class svm': 'anomaly', 'autoencoder': 'anomaly', 'pca': 'dimensionality-reduction', 'kernel pca': 'dimensionality-reduction', 'truncated svd': 'dimensionality-reduction', 't-sne': 'dimensionality-reduction', 'umap': 'dimensionality-reduction', 'lda': 'dimensionality-reduction', 'collaborative filtering': 'recommendation', 'content-based filtering': 'recommendation', 'matrix factorization': 'recommendation', 'k-nearest neighbors': 'recommendation', 'hybrid recommendation': 'recommendation', 'learning to rank': 'ranking', 'ranknet': 'ranking', 'lambdamart': 'ranking', 'xgboost ranking': 'ranking'}
 TASK_DISPLAY = {'classification': 'classification', 'regression': 'regression', 'clustering': 'clustering', 'time-series': 'time-series forecasting', 'anomaly': 'anomaly detection', 'dimensionality-reduction': 'dimensionality reduction', 'recommendation': 'recommendation', 'ranking': 'ranking'}
+MODEL_ALSO_TASKS = {'dbscan': {'anomaly'}}  # models the UI offers under a second task
 SUPERVISED = {'classification', 'regression', 'ranking', 'recommendation', 'time-series'}
 
 def clean(value: str | None) -> str:
     return str(value or '').strip()
+
+def read_csv_flexible(data: bytes) -> pd.DataFrame:
+    for encoding in ('utf-8-sig', 'latin-1'):  # utf-8-sig also strips the BOM that Excel adds
+        try:
+            df = pd.read_csv(BytesIO(data), encoding=encoding)
+            break
+        except UnicodeDecodeError:
+            continue
+    if df.shape[1] == 1 and data:
+        header = data[:5000].decode(encoding, errors='ignore').splitlines()[0]
+        for sep in (';', '\t', '|'):
+            if sep in header:
+                return pd.read_csv(BytesIO(data), sep=sep, encoding=encoding)
+    return df
 
 def norm_model(model: str) -> str:
     return re.sub('\\s+', ' ', model.strip().lower())
@@ -41,7 +56,7 @@ def norm_model(model: str) -> str:
 def date_like_columns(df: pd.DataFrame) -> list[str]:
     result = []
     for col in df.columns:
-        if df[col].dtype == 'object':
+        if pd.api.types.is_object_dtype(df[col]) or pd.api.types.is_string_dtype(df[col]):
             sample = df[col].dropna().head(100)
             if len(sample) >= 5:
                 parsed = pd.to_datetime(sample, errors='coerce')
@@ -311,7 +326,7 @@ def target_analysis(df: pd.DataFrame, target: str, task: str) -> dict[str, Any]:
         return {'provided': True, 'exists': False, 'analysis': {'column': target, 'exists': False, 'message': f'The target column "{target}" was not found in the dataset.'}}
     s = df[target]
     numeric_parse_rate = None
-    if s.dtype == 'object':
+    if pd.api.types.is_object_dtype(s) or pd.api.types.is_string_dtype(s):
         parsed = pd.to_numeric(s, errors='coerce')
         numeric_parse_rate = round(float(parsed.notna().mean() * 100), 2)
     unique = int(s.nunique(dropna=True))
@@ -334,6 +349,68 @@ def target_analysis(df: pd.DataFrame, target: str, task: str) -> dict[str, Any]:
         if len(vc):
             info.update({'class_count': unique, 'largest_class_percentage': round(vc.iloc[0] / vc.sum() * 100, 2), 'smallest_class_percentage': round(vc.iloc[-1] / vc.sum() * 100, 2), 'imbalance_ratio': round(float(vc.iloc[0] / vc.iloc[-1]), 2) if vc.iloc[-1] else None})
     return {'provided': True, 'exists': True, 'analysis': info}
+
+def extra_leakage_findings(df: pd.DataFrame, target: str, s: dict[str, Any], already_flagged: set) -> tuple[list[str], list[dict[str, Any]], list[dict[str, Any]]]:
+    """Additional leakage screening signals (review signals, not proof of leakage).
+
+    1. Identifier columns (including camelCase names such as customerID) whose values repeat
+       across rows: a random train/test split can put the same entity on both sides.
+    2. Single-feature predictive power: a feature that alone almost perfectly determines the
+       target (categorical or binned numeric) can be a post-outcome column with an innocent name.
+    """
+    token_pattern = re.compile(r'(?:^|[\W_])(?:id|uuid|guid)(?:$|[\W_])', flags=re.IGNORECASE)
+    camel_pattern = re.compile(r'[a-z](?:ID|Id)$')
+    extra_id_columns: list[str] = []
+    independent: list[dict[str, Any]] = []
+    target_findings: list[dict[str, Any]] = []
+    for c in df.columns:
+        name = str(c)
+        if c == target or not (token_pattern.search(name) or camel_pattern.search(name)):
+            continue
+        values = df[c].dropna()
+        if values.empty:
+            continue
+        if c not in s['id_like_columns'] and values.nunique() / len(df) >= 0.5:
+            extra_id_columns.append(c)
+            independent.append({'column': c, 'severity': 'low', 'type': 'id_like', 'metric': f'{int(values.nunique())} unique values', 'message': f'The column "{c}" appears to be an identifier based on its name; review whether it should be used as a predictor.'})
+        repeated = values[values.duplicated(keep=False)]
+        if len(repeated):
+            independent.append({'column': c, 'severity': 'medium', 'type': 'repeated_id', 'metric': f'{len(repeated):,} rows share {repeated.nunique():,} repeated ID value(s)', 'message': f'The identifier "{c}" repeats across rows. A random train/test split can place the same entity in both sets and inflate performance; consider a group-aware split.'})
+    if target and target in df.columns:
+        numeric_target = pd.api.types.is_numeric_dtype(df[target]) and df[target].nunique(dropna=True) > 20
+        for c in df.columns:
+            if c == target or c in already_flagged:
+                continue
+            try:
+                pair = df[[c, target]].replace([float('inf'), float('-inf')], float('nan')).dropna()
+                if len(pair) < 20 or pair[c].nunique() < 2:
+                    continue
+                x = pair[c]
+                if pd.api.types.is_numeric_dtype(x) and x.nunique() > 20:
+                    x = pd.qcut(x, q=10, duplicates='drop')
+                elif x.nunique() > 0.5 * len(pair):
+                    continue
+                if numeric_target:
+                    y = pair[target].astype(float)
+                    total = float(((y - y.mean()) ** 2).sum())
+                    if total <= 0:
+                        continue
+                    strength = 1 - float(((y - y.groupby(x, observed=True).transform('mean')) ** 2).sum()) / total
+                    if strength < 0.995:
+                        continue
+                    metric, detail = f'eta-squared {strength:.4f}', f'explains {strength * 100:.2f}% of the variation in'
+                else:
+                    table = pd.crosstab(x, pair[target].astype(str))
+                    strength = float(table.max(axis=1).sum() / table.values.sum())
+                    baseline = float(table.sum().max() / table.values.sum())
+                    if strength < 0.99 or strength - baseline < 0.05:
+                        continue
+                    metric = f'{strength * 100:.2f}% single-feature accuracy (majority baseline {baseline * 100:.2f}%)'
+                    detail = f'predicts {strength * 100:.2f}% of rows of'
+            except Exception:
+                continue  # a screening signal must never break the audit
+            target_findings.append({'column': c, 'severity': 'high', 'type': 'strong_single_feature_predictor', 'metric': metric, 'message': f'The column "{c}" alone {detail} "{target}". Check whether it is only known after the outcome (post-outcome leakage). This is a review signal, not proof of leakage.'})
+    return extra_id_columns, independent, target_findings
 
 def leakage_analysis(df: pd.DataFrame, target: str, s: dict[str, Any]) -> dict[str, Any]:
     """Calculate a transparent, bounded leakage-risk index from detected signals.
@@ -403,7 +480,12 @@ def leakage_analysis(df: pd.DataFrame, target: str, s: dict[str, Any]) -> dict[s
                     'message': f'The name of "{c}" is related to the target "{target}" and should be reviewed.'
                 })
 
-    id_points = min(15.0, len(s['id_like_columns']) * 2.5)
+    extra_id_columns, extra_independent, extra_target = extra_leakage_findings(df, target if valid_target else '', s, {f['column'] for f in target_findings if f.get('severity') == 'high'})
+    independent += extra_independent
+    target_findings += extra_target
+    repeated_id_points = min(15.0, 7.5 * sum(1 for f in extra_independent if f['type'] == 'repeated_id'))
+
+    id_points = min(15.0, (len(s['id_like_columns']) + len(extra_id_columns)) * 2.5)
     duplicate_points = min(15.0, float(s['duplicate_percentage']) / 20.0 * 15.0)
 
     # Score target-dependent evidence once per affected column. A high-severity
@@ -422,10 +504,10 @@ def leakage_analysis(df: pd.DataFrame, target: str, s: dict[str, Any]) -> dict[s
         medium_columns = sum(1 for severity in severity_by_column.values() if severity == 'medium')
         target_points = min(70.0, medium_columns * 25.0)
 
-    score = int(round(min(100.0, id_points + duplicate_points + target_points)))
-    checks = ['ID-like columns', 'duplicate rows']
+    score = int(round(min(100.0, id_points + duplicate_points + repeated_id_points + target_points)))
+    checks = ['ID-like columns', 'duplicate rows', 'repeated identifiers']
     if valid_target:
-        checks += ['direct target copies', 'very strong numeric target associations', 'target-related column names']
+        checks += ['direct target copies', 'very strong numeric target associations', 'target-related column names', 'single-feature predictive power']
         status = 'Target-dependent screening completed'
         scope = 'Target-independent and target-dependent screening'
     elif target:
@@ -453,8 +535,9 @@ def leakage_analysis(df: pd.DataFrame, target: str, s: dict[str, Any]) -> dict[s
         'score_components': {
             'id_like_columns_points': round(id_points, 2),
             'duplicate_rows_points': round(duplicate_points, 2),
+            'repeated_id_points': round(repeated_id_points, 2),
             'target_signal_points': round(target_points, 2),
-            'maximum_target_independent_points': 30,
+            'maximum_target_independent_points': 45,
             'target_signal_scoring': 'High signal: 70 points once; medium-only signals: 25 points per distinct column, capped at 70.'
         },
         'summary': summary,
@@ -518,10 +601,11 @@ def task_audit(df: pd.DataFrame, task: str, target_info: dict[str, Any], date_co
         if target_exists:
             classes = int(target.get('class_count', target.get('unique_values', 0)))
             missing = float(target.get('missing_percentage', 0))
-            target_points = 25.0 if target.get('inferred_type') == 'categorical' and 2 <= classes <= 20 else 17.0 if target.get('inferred_type') == 'categorical' and classes <= 50 else 8.0
+            class_like = target.get('inferred_type') == 'categorical' or 'class_count' in target  # numeric-coded labels such as 0/1
+            target_points = 25.0 if class_like and 2 <= classes <= 20 else 17.0 if class_like and classes <= 50 else 8.0
             balance = 15.0 if target.get('largest_class_percentage', 100) <= 60 else 10.0 if target.get('largest_class_percentage', 100) <= 80 else 4.0
             complete = 10.0 if missing <= 1 else 7.0 if missing <= 5 else 3.0 if missing <= 15 else 0.0
-            if target.get('inferred_type') != 'categorical':
+            if not class_like:
                 findings.append({'severity': 'high', 'type': 'classification_target_type', 'message': f'''Target "{target['column']}" is not clearly categorical for a standard classification workflow.'''})
         else:
             target_points, balance, complete = (12.0, 7.0, 5.0)
@@ -708,7 +792,7 @@ def model_audit(df: pd.DataFrame, model: str, task: str, target_info: dict[str, 
     interaction_cols = [c for c in feature_df.columns if any((k in norm_model(c) for k in ('click', 'view', 'rating', 'purchase', 'impression', 'engagement', 'like', 'watch', 'conversion', 'relevance')))]
     relevance_cols = [c for c in feature_df.columns if any((k in norm_model(c) for k in ('relevance', 'impression', 'click', 'engagement', 'rating', 'rank', 'position', 'score', 'conversion', 'view', 'like', 'purchase')))]
     if implied and task:
-        ok = implied == task
+        ok = implied == task or task in MODEL_ALSO_TASKS.get(normalized, set())
         add_param('Task-model compatibility', 20, 20 if ok else 0, f'Model maps to {implied}; selected task is {task}')
         if not ok:
             findings.append({'severity': 'high', 'type': 'task_model_mismatch', 'message': f'''"{model}" is associated with {implied.replace('-', ' ')} while the selected task is {task.replace('-', ' ')}.'''})
@@ -772,7 +856,7 @@ def model_audit(df: pd.DataFrame, model: str, task: str, target_info: dict[str, 
     elif effective == 'classification' and target_info.get('exists'):
         a = target_info['analysis']
         classes = int(a.get('class_count', a.get('unique_values', 0)))
-        ok = a.get('inferred_type') == 'categorical' and 2 <= classes <= 50
+        ok = (a.get('inferred_type') == 'categorical' or 'class_count' in a) and 2 <= classes <= 50
         add_param('Target compatibility', 10, 10 if ok else 2, f'{classes} usable classes')
         if not ok:
             findings.append({'severity': 'high', 'type': 'bad_target', 'message': f'The target contains {classes} usable classes or is not categorical; review classification suitability.'})
@@ -799,8 +883,6 @@ def suggestions(df: pd.DataFrame, target_info: dict[str, Any], task: str | None)
     """
     date_cols = date_like_columns(df)
     structure = structural_analysis(df, date_cols)
-    target_column = target_info.get('analysis', {}).get('column', '') if target_info.get('exists') else ''
-    leakage = leakage_analysis(df, target_column, structure)
     results: list[dict[str, Any]] = []
     for candidate_task, candidate_models in MODEL_CANDIDATES.items():
         task_info = task_audit(df, candidate_task, target_info, date_cols, compare_tasks=False)
@@ -946,13 +1028,17 @@ async def audit_dataset(file: UploadFile=File(...), target: str=Form(''), task: 
         raise HTTPException(status_code=400, detail='Please upload a CSV file.')
     try:
         data = await file.read()
-        df = pd.read_csv(BytesIO(data))
+        df = read_csv_flexible(data)
     except Exception as exc:
         raise HTTPException(status_code=400, detail=f'Unable to read this CSV. Check its encoding, delimiter, and file contents. Details: {exc}')
     if df.empty or df.shape[1] == 0:
         raise HTTPException(status_code=400, detail='The CSV contains no usable data.')
     target, task, model = (clean(target), clean(task).lower(), clean(model))
     intended_use, description = (clean(intended_use), clean(description))
+    if target and target not in df.columns:
+        matches = [c for c in df.columns if str(c).strip().lower() == target.lower()]
+        if len(matches) == 1:
+            target = matches[0]
     date_cols = date_like_columns(df)
     s = structural_analysis(df, date_cols)
     q = quality_analysis(s, df)
@@ -1026,12 +1112,16 @@ def _pdf_fmt(value: Any) -> str:
     return str(value)
 
 
+def _pdf_clip(text: str, limit: int = 1200) -> str:
+    return text if len(text) <= limit else text[:limit] + ' ... (truncated)'
+
+
 def _pdf_cell(value: Any, style: str = 'cell') -> Paragraph:
-    return Paragraph(_xml_escape(_pdf_fmt(value)), _PDF_STYLES[style])
+    return Paragraph(_xml_escape(_pdf_clip(_pdf_fmt(value))), _PDF_STYLES[style])
 
 
 def _pdf_para(text: Any, style: str = 'body') -> Paragraph:
-    return Paragraph(_xml_escape(_pdf_fmt(text)), _PDF_STYLES[style])
+    return Paragraph(_xml_escape(_pdf_clip(_pdf_fmt(text))), _PDF_STYLES[style])
 
 
 def _pdf_table_style(extra: list) -> TableStyle:
@@ -1118,7 +1208,7 @@ def build_audit_pdf(report: dict[str, Any]) -> bytes:
     def bullets(items: list[Any], numbered: bool = False) -> list[Paragraph]:
         out = []
         for i, item in enumerate(items, 1):
-            out.append(Paragraph(_xml_escape(_pdf_fmt(item)), _PDF_STYLES['bullet'], bulletText=f'{i}.' if numbered else '\u2022'))
+            out.append(Paragraph(_xml_escape(_pdf_clip(_pdf_fmt(item))), _PDF_STYLES['bullet'], bulletText=f'{i}.' if numbered else '\u2022'))
         return out
 
     def findings_table(findings: list[dict[str, Any]]) -> list[Any]:
