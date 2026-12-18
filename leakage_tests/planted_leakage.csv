@@ -1,0 +1,1151 @@
+customerID,tenure,monthly_charges,contract,city,churn,account_status,days_since_last_login
+C00164,71,46.3,One year,Pune,No,Active,3
+C00143,58,66.79,Month-to-month,Mumbai,No,Active,29
+C00270,36,76.37,Month-to-month,Mumbai,No,Active,20
+C00119,55,66.46,Two year,Chennai,No,Active,2
+C00856,61,38.87,One year,Pune,No,Active,11
+C00822,17,75.01,One year,Mumbai,No,Active,21
+C00962,68,40.66,One year,Pune,No,Active,9
+C00317,4,74.31,Month-to-month,Pune,No,Active,11
+C00577,57,83.5,Two year,Kolkata,Yes,Closed,89
+C00323,31,79.65,Month-to-month,Kolkata,Yes,Closed,92
+C00818,47,45.39,Month-to-month,Mumbai,No,Active,7
+C00965,18,52.9,One year,Mumbai,No,Active,21
+C00895,31,85.16,Month-to-month,Mumbai,Yes,Closed,64
+C00324,52,33.27,Month-to-month,Kolkata,Yes,Closed,108
+C00892,48,56.55,Two year,Kolkata,No,Active,6
+C00238,46,49.51,Two year,Kolkata,No,Active,5
+C00345,39,77.82,Month-to-month,Delhi,No,Active,28
+C00721,65,51.11,Month-to-month,Pune,Yes,Closed,69
+C00235,58,65.49,Two year,Delhi,No,Active,15
+C00454,55,56.16,Two year,Chennai,No,Active,21
+C00600,30,98.63,One year,Mumbai,No,Active,17
+C00049,34,86.64,Two year,Delhi,No,Active,19
+C00389,60,51.05,One year,Chennai,No,Active,25
+C00377,53,75.19,One year,Pune,No,Active,23
+C00249,54,28.0,Month-to-month,Pune,No,Active,16
+C00573,45,43.93,Two year,Chennai,No,Active,9
+C00197,69,90.2,Two year,Kolkata,No,Active,25
+C00809,40,86.27,Two year,Pune,No,Active,12
+C00468,27,60.71,Two year,Delhi,No,Active,20
+C00808,23,88.0,Two year,Delhi,No,Active,10
+C00546,8,80.25,One year,Delhi,Yes,Closed,80
+C00815,10,66.24,One year,Delhi,No,Active,21
+C00210,56,76.11,One year,Kolkata,No,Active,23
+C00832,21,127.15,Month-to-month,Mumbai,No,Active,2
+C00910,65,78.07,One year,Pune,No,Active,24
+C00336,25,60.45,One year,Delhi,No,Active,5
+C00807,15,54.38,Month-to-month,Pune,No,Active,11
+C00804,20,25.19,One year,Mumbai,No,Active,25
+C00123,29,77.98,One year,Mumbai,No,Active,8
+C00636,31,72.36,Month-to-month,Delhi,No,Active,1
+C00358,53,53.76,Month-to-month,Chennai,Yes,Closed,73
+C00262,65,86.34,One year,Chennai,No,Active,25
+C00290,25,62.27,Month-to-month,Chennai,No,Active,24
+C00103,22,81.75,Month-to-month,Chennai,No,Active,13
+C00992,58,86.56,Month-to-month,Chennai,No,Active,16
+C00840,66,102.02,One year,Pune,No,Active,15
+C00596,57,46.25,Month-to-month,Delhi,No,Active,16
+C00522,20,65.06,Two year,Pune,Yes,Closed,97
+C00778,12,63.03,Two year,Kolkata,No,Active,10
+C00239,20,68.12,Month-to-month,Kolkata,No,Active,23
+C00723,51,78.54,Two year,Pune,Yes,Closed,97
+C00773,63,33.75,Two year,Kolkata,No,Active,2
+C00835,36,94.11,Month-to-month,Chennai,No,Active,11
+C00736,30,87.71,One year,Chennai,No,Active,19
+C00678,2,95.94,Month-to-month,Delhi,No,Active,27
+C00091,62,73.91,One year,Mumbai,No,Active,15
+C00144,34,98.32,Month-to-month,Mumbai,No,Active,12
+C00842,59,17.0,One year,Kolkata,No,Active,0
+C00469,25,49.72,Month-to-month,Pune,No,Active,27
+C00073,66,75.47,Two year,Chennai,No,Active,9
+C00780,3,81.03,Month-to-month,Mumbai,No,Active,20
+C00095,60,52.25,One year,Mumbai,No,Active,1
+C00633,3,76.37,One year,Delhi,No,Active,20
+C00523,67,43.12,Month-to-month,Mumbai,Yes,Closed,79
+C00593,20,67.24,Two year,Mumbai,No,Active,1
+C00692,1,69.16,Month-to-month,Kolkata,Yes,Closed,119
+C00742,35,60.9,Two year,Chennai,No,Active,17
+C00971,36,28.36,Two year,Pune,No,Active,28
+C00529,66,58.48,One year,Delhi,No,Active,10
+C00201,20,90.34,One year,Pune,No,Active,29
+C00644,6,78.75,Two year,Mumbai,Yes,Closed,92
+C00314,22,54.96,One year,Delhi,No,Active,19
+C00853,7,53.0,Month-to-month,Kolkata,No,Active,11
+C00423,41,71.78,One year,Delhi,No,Active,14
+C00263,22,81.53,One year,Kolkata,No,Active,23
+C00479,71,68.89,One year,Kolkata,No,Active,25
+C00977,44,85.7,One year,Kolkata,Yes,Active,99
+C00964,30,55.13,Two year,Mumbai,No,Active,0
+C00540,49,53.66,One year,Mumbai,No,Active,9
+C00685,25,60.15,Two year,Chennai,Yes,Closed,117
+C00880,38,68.68,One year,Kolkata,No,Active,2
+C00193,12,50.0,Two year,Chennai,No,Active,29
+C00980,71,68.1,Month-to-month,Chennai,No,Active,25
+C00447,7,39.72,Two year,Kolkata,No,Active,13
+C00667,43,62.81,Month-to-month,Kolkata,No,Active,23
+C00085,14,73.42,One year,Delhi,No,Active,28
+C00614,58,50.66,Month-to-month,Chennai,No,Active,22
+C00534,66,57.66,Month-to-month,Delhi,Yes,Closed,79
+C00376,63,70.01,Two year,Mumbai,No,Active,15
+C00741,48,18.79,One year,Pune,No,Active,28
+C00255,18,69.42,Month-to-month,Kolkata,No,Active,11
+C00765,38,67.58,One year,Delhi,No,Active,1
+C00555,30,71.18,Two year,Kolkata,No,Active,4
+C00386,64,68.95,Two year,Pune,No,Active,17
+C00204,11,68.57,Two year,Pune,Yes,Closed,108
+C00027,51,54.8,Month-to-month,Kolkata,No,Active,28
+C00452,62,74.17,Two year,Kolkata,No,Active,6
+C00947,17,88.74,Two year,Delhi,No,Active,21
+C00360,7,78.28,Two year,Pune,No,Active,10
+C00617,45,16.12,One year,Mumbai,No,Active,26
+C00560,20,63.6,One year,Pune,Yes,Closed,81
+C00303,22,50.78,Month-to-month,Pune,Yes,Closed,112
+C00307,57,78.63,One year,Chennai,No,Active,5
+C00570,33,60.0,Month-to-month,Kolkata,Yes,Closed,89
+C00860,24,80.42,Two year,Pune,Yes,Closed,93
+C00985,4,93.94,One year,Chennai,No,Active,23
+C00003,8,77.03,One year,Mumbai,No,Active,19
+C00107,23,113.98,One year,Chennai,No,Active,20
+C00232,6,43.44,One year,Pune,No,Active,18
+C00986,31,72.05,One year,Delhi,No,Active,6
+C00949,2,80.46,Month-to-month,Chennai,No,Active,26
+C00414,41,60.94,One year,Mumbai,No,Active,16
+C00387,61,82.26,Month-to-month,Chennai,No,Active,0
+C00321,13,64.65,One year,Chennai,No,Active,7
+C00452,62,76.25,Two year,Kolkata,No,Active,6
+C00488,31,76.23,Two year,Chennai,No,Active,7
+C00747,66,77.64,Month-to-month,Delhi,No,Active,8
+C00157,32,53.63,Two year,Mumbai,No,Active,17
+C00680,58,61.36,Month-to-month,Mumbai,No,Active,3
+C00929,6,56.96,Month-to-month,Mumbai,Yes,Closed,88
+C00769,48,91.58,Two year,Pune,No,Active,23
+C00061,40,75.67,Month-to-month,Kolkata,No,Active,27
+C00415,51,58.79,One year,Kolkata,No,Active,25
+C00526,26,119.38,Month-to-month,Chennai,No,Active,9
+C00790,29,73.1,One year,Pune,No,Active,12
+C00180,29,70.6,Two year,Pune,No,Active,9
+C00147,4,17.76,One year,Delhi,No,Active,5
+C00930,31,65.53,Month-to-month,Kolkata,No,Active,21
+C00248,48,77.01,Two year,Pune,No,Active,7
+C00131,28,74.9,Two year,Chennai,No,Active,5
+C00955,25,78.83,Month-to-month,Mumbai,Yes,Closed,101
+C00618,44,94.86,Month-to-month,Mumbai,No,Active,1
+C00653,51,72.97,Month-to-month,Chennai,Yes,Closed,84
+C00411,69,29.23,Two year,Chennai,No,Active,8
+C00065,37,82.04,One year,Pune,No,Active,28
+C00759,11,66.1,One year,Kolkata,No,Active,23
+C00080,43,93.33,Two year,Pune,No,Active,24
+C00175,15,62.97,Month-to-month,Pune,No,Active,2
+C00428,52,62.75,Two year,Pune,No,Active,21
+C00609,39,47.87,Two year,Chennai,No,Active,8
+C00713,68,82.55,One year,Pune,No,Active,4
+C00806,5,69.93,Two year,Kolkata,No,Active,20
+C00083,65,83.74,Two year,Pune,No,Active,6
+C00987,41,35.42,One year,Mumbai,No,Active,20
+C00956,10,63.02,Month-to-month,Pune,No,Active,17
+C00004,43,91.98,One year,Chennai,No,Active,20
+C00664,61,64.15,Two year,Delhi,No,Active,1
+C00606,39,77.33,One year,Delhi,No,Active,23
+C00581,10,64.75,One year,Pune,No,Active,13
+C00794,28,62.87,One year,Kolkata,No,Active,27
+C00126,29,77.51,One year,Chennai,No,Active,24
+C00139,58,68.12,One year,Mumbai,No,Active,13
+C00001,62,48.87,Month-to-month,Kolkata,Yes,Closed,119
+C00081,36,77.23,One year,Mumbai,No,Active,0
+C00642,37,102.84,One year,Mumbai,No,Active,2
+C00749,45,51.21,Two year,Mumbai,No,Active,21
+C00381,54,76.53,Month-to-month,Delhi,Yes,Closed,100
+C00688,40,49.95,Month-to-month,Mumbai,No,Active,17
+C00051,35,76.55,Month-to-month,Pune,Yes,Closed,83
+C00456,42,62.39,Two year,Mumbai,No,Active,22
+C00421,65,66.01,One year,Chennai,No,Active,20
+C00752,3,72.02,Two year,Mumbai,No,Active,0
+C00710,15,57.89,One year,Pune,No,Active,24
+C00057,61,47.52,One year,Kolkata,No,Active,20
+C00393,57,40.09,One year,Pune,No,Active,17
+C00058,33,78.8,Two year,Chennai,No,Active,25
+C00638,26,74.77,Month-to-month,Pune,No,Active,1
+C00936,34,71.73,One year,Delhi,No,Active,5
+C00099,55,66.62,Two year,Mumbai,No,Active,1
+C00385,54,69.43,Month-to-month,Chennai,No,Active,20
+C00891,36,60.58,Month-to-month,Kolkata,No,Active,5
+C00115,53,50.75,Month-to-month,Mumbai,No,Active,12
+C00861,69,35.49,Month-to-month,Kolkata,No,Active,11
+C00243,58,71.47,One year,Mumbai,No,Active,10
+C00121,57,87.79,Month-to-month,Pune,No,Active,11
+C00620,31,53.62,One year,Mumbai,No,Active,3
+C00882,10,62.27,Two year,Chennai,Yes,Closed,66
+C00870,15,61.48,Month-to-month,Kolkata,Yes,Closed,61
+C00041,39,39.88,Month-to-month,Pune,No,Active,6
+C00117,6,67.36,One year,Chennai,No,Active,1
+C00142,17,68.98,One year,Mumbai,No,Active,4
+C00437,32,78.97,Two year,Kolkata,No,Active,7
+C00007,36,93.99,Month-to-month,Chennai,No,Active,0
+C00304,3,98.16,Two year,Delhi,Yes,Closed,96
+C00956,10,62.98,Month-to-month,Pune,No,Active,17
+C00683,48,62.27,One year,Mumbai,No,Active,27
+C00598,45,75.47,Two year,Mumbai,No,Active,25
+C00216,11,33.18,Month-to-month,Delhi,Yes,Closed,95
+C00942,52,73.61,Month-to-month,Delhi,No,Active,12
+C00837,7,50.22,One year,Delhi,Yes,Closed,119
+C00439,15,67.26,One year,Mumbai,No,Active,23
+C00673,32,68.92,Month-to-month,Delhi,Yes,Closed,89
+C00884,71,69.2,Two year,Pune,No,Active,1
+C00028,22,89.66,Month-to-month,Delhi,No,Active,1
+C00849,63,68.57,Two year,Delhi,No,Active,15
+C00548,9,59.67,One year,Pune,No,Active,23
+C00293,10,135.42,One year,Mumbai,No,Active,7
+C00189,50,55.87,Month-to-month,Pune,No,Active,10
+C00108,43,69.65,Two year,Kolkata,No,Active,23
+C00592,6,76.37,Two year,Pune,Yes,Closed,75
+C00613,24,32.94,One year,Mumbai,No,Active,1
+C00349,31,62.43,One year,Delhi,Yes,Closed,74
+C00431,19,77.05,Month-to-month,Pune,No,Active,7
+C00090,56,71.79,Month-to-month,Pune,No,Active,21
+C00650,27,85.22,One year,Delhi,No,Active,23
+C00455,22,82.25,Two year,Delhi,No,Active,2
+C00311,23,70.62,Month-to-month,Delhi,Yes,Closed,113
+C00679,34,47.2,Two year,Pune,No,Active,12
+C00994,69,43.7,Two year,Mumbai,No,Active,20
+C00792,66,51.87,Month-to-month,Kolkata,No,Active,8
+C00227,42,77.22,One year,Kolkata,No,Active,23
+C00910,65,79.31,One year,Pune,No,Active,24
+C00739,11,107.06,One year,Delhi,No,Active,25
+C00637,21,8.54,Two year,Pune,No,Active,29
+C00400,41,34.58,Month-to-month,Chennai,No,Active,27
+C00639,49,82.84,Month-to-month,Delhi,No,Active,29
+C00558,10,48.99,Month-to-month,Chennai,Yes,Closed,113
+C00266,55,53.14,Month-to-month,Chennai,No,Active,25
+C00019,4,68.89,Month-to-month,Mumbai,No,Active,3
+C00823,37,80.11,Month-to-month,Chennai,No,Active,14
+C00938,63,65.82,One year,Chennai,Yes,Closed,81
+C00563,23,55.29,Two year,Pune,No,Active,10
+C00626,21,102.47,Two year,Chennai,No,Active,13
+C00190,32,55.33,Month-to-month,Chennai,No,Active,11
+C00911,4,73.75,One year,Delhi,No,Active,12
+C00168,55,86.35,One year,Mumbai,No,Active,14
+C00347,54,85.32,Month-to-month,Chennai,No,Active,27
+C00857,21,47.7,One year,Pune,No,Active,4
+C00960,19,93.59,Two year,Kolkata,No,Active,16
+C00478,11,74.9,One year,Mumbai,No,Active,15
+C00782,58,58.78,One year,Kolkata,No,Active,15
+C00883,50,69.65,One year,Mumbai,No,Active,15
+C00178,26,95.53,One year,Chennai,No,Active,27
+C00359,63,67.39,Month-to-month,Delhi,Yes,Closed,106
+C00070,67,44.93,Month-to-month,Pune,No,Active,29
+C00841,14,74.0,One year,Pune,No,Active,21
+C00173,18,54.44,Month-to-month,Chennai,No,Active,14
+C00744,51,73.03,Two year,Delhi,No,Active,25
+C00539,16,118.53,Month-to-month,Kolkata,No,Active,27
+C00269,6,29.18,Month-to-month,Mumbai,No,Active,10
+C00339,3,93.16,Month-to-month,Delhi,Yes,Closed,69
+C00687,68,13.75,One year,Mumbai,No,Active,13
+C00574,44,85.94,Two year,Mumbai,No,Active,9
+C00128,64,84.27,Month-to-month,Chennai,No,Active,8
+C00354,35,60.73,Month-to-month,Mumbai,No,Active,4
+C00761,58,92.14,One year,Mumbai,No,Active,23
+C00048,47,64.92,One year,Mumbai,No,Active,27
+C00206,29,57.82,One year,Delhi,No,Active,22
+C00350,21,50.83,Two year,Chennai,No,Active,7
+C00169,1,78.73,Two year,Pune,Yes,Closed,89
+C00499,67,66.23,Month-to-month,Chennai,No,Active,26
+C00087,70,100.17,One year,Kolkata,No,Active,19
+C00427,12,86.88,Two year,Pune,No,Active,25
+C00831,25,73.58,Two year,Delhi,No,Active,24
+C00623,30,56.23,Month-to-month,Kolkata,No,Active,2
+C00357,31,55.72,Month-to-month,Pune,No,Active,25
+C00391,52,55.68,One year,Chennai,No,Active,0
+C00003,8,77.46,One year,Mumbai,No,Active,19
+C00557,20,103.88,One year,Pune,No,Active,13
+C00130,71,68.03,Month-to-month,Pune,No,Active,20
+C00869,43,61.05,Two year,Mumbai,No,Active,19
+C00458,61,82.22,One year,Delhi,No,Active,8
+C00803,25,114.84,One year,Kolkata,No,Active,18
+C00288,18,79.55,Month-to-month,Mumbai,No,Active,9
+C00756,39,55.82,One year,Chennai,No,Active,8
+C00155,68,90.52,Month-to-month,Delhi,No,Active,14
+C00527,38,56.73,One year,Chennai,No,Active,0
+C00330,43,62.61,One year,Mumbai,No,Active,24
+C00030,44,53.42,Month-to-month,Kolkata,No,Active,19
+C00514,58,49.59,One year,Chennai,No,Active,0
+C00703,8,52.07,Month-to-month,Delhi,Yes,Closed,73
+C00453,63,76.68,One year,Mumbai,No,Active,15
+C00941,31,46.25,One year,Kolkata,No,Active,3
+C00194,60,77.13,Two year,Mumbai,No,Active,21
+C00287,18,94.19,Two year,Kolkata,No,Active,9
+C00509,35,42.44,Month-to-month,Kolkata,No,Active,20
+C00998,64,76.46,Month-to-month,Delhi,No,Active,22
+C00989,39,75.62,One year,Kolkata,No,Active,7
+C00179,47,99.38,Two year,Mumbai,No,Active,1
+C00796,55,92.59,Two year,Kolkata,No,Active,19
+C00328,55,92.35,Month-to-month,Chennai,No,Active,16
+C00507,57,63.6,One year,Mumbai,No,Active,15
+C00010,49,99.61,One year,Chennai,No,Active,9
+C00477,12,59.33,Month-to-month,Pune,Yes,Closed,72
+C00537,50,69.76,One year,Chennai,No,Active,18
+C00715,2,69.15,Month-to-month,Kolkata,No,Active,28
+C00145,7,45.68,One year,Chennai,No,Active,10
+C00888,24,67.05,One year,Pune,No,Active,4
+C00850,23,70.63,Month-to-month,Kolkata,Yes,Closed,76
+C00963,61,47.96,Two year,Mumbai,No,Active,13
+C00991,18,63.25,Month-to-month,Kolkata,Yes,Closed,77
+C00092,2,77.24,Month-to-month,Pune,No,Active,12
+C00787,29,87.37,Two year,Delhi,No,Active,22
+C00429,70,61.04,One year,Mumbai,No,Active,3
+C00915,36,69.14,One year,Chennai,No,Active,9
+C00716,58,53.29,Two year,Kolkata,No,Active,29
+C00195,23,84.94,One year,Chennai,Yes,Closed,72
+C00296,8,78.38,Two year,Delhi,No,Active,4
+C00978,21,50.76,Two year,Mumbai,No,Closed,12
+C00593,20,66.96,Two year,Mumbai,No,Active,1
+C00847,13,53.0,Month-to-month,Kolkata,Yes,Closed,62
+C00805,66,62.23,Two year,Chennai,No,Active,24
+C00689,24,124.63,One year,Chennai,No,Active,5
+C00751,23,102.28,One year,Chennai,No,Active,6
+C00872,10,84.93,Two year,Chennai,No,Active,19
+C00867,5,77.0,One year,Pune,No,Active,24
+C00355,2,61.79,Month-to-month,Mumbai,No,Active,23
+C00086,21,67.74,One year,Mumbai,No,Active,26
+C00407,59,73.03,Two year,Kolkata,No,Active,17
+C00199,45,65.72,Month-to-month,Mumbai,No,Active,12
+C00816,7,75.05,One year,Chennai,No,Active,4
+C00464,12,51.54,Two year,Delhi,Yes,Closed,115
+C00894,14,58.28,Month-to-month,Delhi,Yes,Closed,61
+C00045,16,56.63,One year,Pune,No,Active,27
+C00527,38,57.56,One year,Chennai,No,Active,0
+C00979,19,59.74,Month-to-month,Kolkata,Yes,Closed,72
+C00709,30,60.56,One year,Delhi,No,Active,28
+C00378,51,111.83,One year,Mumbai,No,Active,13
+C00727,70,52.65,Month-to-month,Pune,No,Active,21
+C00327,14,35.25,Two year,Pune,No,Active,0
+C00000,44,54.89,Two year,Mumbai,No,Active,8
+C00784,21,52.34,Month-to-month,Delhi,No,Active,17
+C00445,37,87.51,Two year,Delhi,No,Active,26
+C00674,48,81.15,Month-to-month,Pune,No,Active,19
+C00358,53,56.4,Month-to-month,Chennai,Yes,Closed,73
+C00589,28,64.22,Month-to-month,Pune,No,Active,27
+C00101,10,45.51,One year,Chennai,No,Active,12
+C00717,30,68.82,Month-to-month,Kolkata,No,Active,4
+C00039,64,57.64,One year,Kolkata,No,Active,18
+C00016,69,68.99,Two year,Delhi,No,Active,27
+C00589,28,61.45,Month-to-month,Pune,No,Active,27
+C00724,63,61.04,Two year,Delhi,No,Active,27
+C00148,34,60.38,Two year,Pune,No,Active,28
+C00352,43,19.22,Two year,Mumbai,No,Active,18
+C00177,17,21.63,Month-to-month,Pune,Yes,Closed,80
+C00136,28,78.31,Two year,Kolkata,Yes,Closed,83
+C00118,4,58.68,Two year,Mumbai,No,Active,22
+C00528,49,64.64,Two year,Pune,No,Active,16
+C00772,33,60.2,One year,Chennai,No,Active,6
+C00822,17,71.66,One year,Mumbai,No,Active,21
+C00064,11,56.19,One year,Pune,No,Active,16
+C00180,29,71.58,Two year,Pune,No,Active,9
+C00506,34,86.96,One year,Kolkata,No,Active,20
+C00192,26,84.65,Month-to-month,Chennai,No,Active,9
+C00827,36,73.36,Two year,Mumbai,No,Active,20
+C00465,54,46.76,Two year,Pune,No,Active,25
+C00616,46,70.42,One year,Delhi,No,Active,18
+C00643,47,76.23,Two year,Delhi,No,Active,13
+C00533,10,91.73,Month-to-month,Pune,Yes,Closed,100
+C00041,39,38.73,Month-to-month,Pune,No,Active,6
+C00211,63,67.08,Month-to-month,Mumbai,No,Active,5
+C00498,47,42.19,Two year,Kolkata,No,Active,24
+C00124,42,59.17,Two year,Delhi,No,Active,12
+C00472,21,60.69,Month-to-month,Chennai,Yes,Closed,94
+C00999,16,99.91,One year,Mumbai,No,Active,28
+C00518,47,70.39,Two year,Kolkata,No,Active,17
+C00976,18,94.81,One year,Mumbai,No,Active,5
+C00246,32,59.78,Two year,Delhi,No,Active,15
+C00005,28,77.93,One year,Kolkata,No,Active,26
+C00463,33,45.6,Month-to-month,Mumbai,No,Active,7
+C00046,10,75.92,Two year,Mumbai,No,Active,29
+C00301,44,93.25,Month-to-month,Mumbai,No,Active,27
+C00542,1,55.0,Two year,Kolkata,No,Active,7
+C00475,66,68.35,One year,Pune,No,Active,10
+C00819,38,48.99,Month-to-month,Kolkata,No,Active,8
+C00509,35,42.05,Month-to-month,Kolkata,No,Active,20
+C00591,31,48.88,Month-to-month,Chennai,Yes,Closed,93
+C00740,60,54.26,Two year,Pune,No,Active,24
+C00448,8,67.35,One year,Chennai,No,Active,6
+C00899,68,95.68,Month-to-month,Pune,No,Active,28
+C00654,37,95.76,Two year,Kolkata,No,Active,28
+C00312,66,53.03,Two year,Delhi,No,Active,11
+C00264,39,49.93,One year,Delhi,No,Active,0
+C00635,57,80.02,Two year,Chennai,No,Active,25
+C00625,34,105.48,Month-to-month,Chennai,No,Active,22
+C00247,4,78.2,Month-to-month,Delhi,No,Active,8
+C00923,42,110.74,One year,Kolkata,No,Active,6
+C00229,5,91.05,One year,Mumbai,Yes,Closed,99
+C00116,12,67.01,One year,Delhi,No,Active,23
+C00487,5,94.72,Two year,Delhi,No,Active,1
+C00992,58,86.27,Month-to-month,Chennai,No,Active,16
+C00521,60,54.63,One year,Chennai,No,Active,18
+C00449,51,60.55,One year,Delhi,No,Active,12
+C00859,31,109.62,Two year,Pune,No,Active,13
+C00450,15,43.51,Two year,Delhi,No,Active,26
+C00416,8,77.17,Two year,Mumbai,No,Active,10
+C00078,38,79.39,Two year,Mumbai,Yes,Closed,94
+C00109,28,56.14,Two year,Pune,No,Active,4
+C00683,48,61.55,One year,Mumbai,No,Active,27
+C00111,59,71.84,One year,Chennai,Yes,Closed,69
+C00440,33,84.72,One year,Chennai,No,Active,2
+C00665,28,85.14,Two year,Mumbai,No,Active,19
+C00874,48,89.48,Two year,Kolkata,No,Active,25
+C00102,17,60.77,Two year,Kolkata,No,Active,17
+C00851,15,63.03,Month-to-month,Chennai,Yes,Closed,81
+C00922,4,65.98,One year,Kolkata,No,Active,10
+C00843,14,63.19,Month-to-month,Mumbai,Yes,Closed,82
+C00919,7,55.25,One year,Delhi,No,Active,2
+C00362,30,38.52,Month-to-month,Delhi,No,Active,7
+C00457,15,64.33,Month-to-month,Mumbai,No,Active,6
+C00712,12,57.73,One year,Mumbai,Yes,Closed,95
+C00852,53,94.55,Two year,Pune,Yes,Closed,85
+C00554,46,74.59,Month-to-month,Pune,No,Active,5
+C00374,58,55.34,One year,Kolkata,No,Active,13
+C00479,71,72.07,One year,Kolkata,No,Active,25
+C00068,3,65.09,Two year,Mumbai,No,Active,4
+C00824,50,44.26,Month-to-month,Pune,Yes,Closed,117
+C00935,71,52.59,Month-to-month,Chennai,No,Active,19
+C00893,12,99.39,Two year,Pune,No,Active,19
+C00241,3,87.95,Two year,Mumbai,No,Active,18
+C00214,65,62.39,One year,Pune,No,Active,16
+C00901,11,43.69,Month-to-month,Pune,Yes,Closed,82
+C00137,21,53.52,Month-to-month,Mumbai,Yes,Closed,98
+C00603,39,105.88,Two year,Mumbai,No,Active,1
+C00370,47,66.24,One year,Pune,No,Active,13
+C00628,6,79.25,One year,Delhi,No,Active,0
+C00746,60,96.27,Month-to-month,Delhi,No,Active,5
+C00252,17,71.58,Month-to-month,Mumbai,No,Active,27
+C00550,39,77.79,One year,Mumbai,No,Active,4
+C00619,34,72.73,Two year,Chennai,No,Active,20
+C00612,10,75.45,One year,Pune,No,Active,25
+C00134,53,57.43,Two year,Chennai,No,Active,25
+C00885,20,73.5,Month-to-month,Kolkata,No,Active,3
+C00742,35,61.08,Two year,Chennai,No,Active,17
+C00648,64,21.23,Month-to-month,Chennai,No,Active,19
+C00188,41,89.49,Month-to-month,Pune,No,Active,1
+C00146,19,53.51,Month-to-month,Chennai,Yes,Closed,119
+C00549,47,85.16,Month-to-month,Delhi,Yes,Closed,83
+C00652,46,86.02,Month-to-month,Kolkata,No,Active,29
+C00410,61,65.0,One year,Kolkata,Yes,Closed,114
+C00686,16,103.18,Month-to-month,Pune,No,Active,19
+C00237,38,47.25,Month-to-month,Chennai,No,Active,7
+C00660,36,60.83,Month-to-month,Kolkata,Yes,Closed,116
+C00705,9,76.26,One year,Pune,No,Active,10
+C00055,9,53.88,Month-to-month,Pune,No,Active,4
+C00645,44,90.89,Month-to-month,Delhi,No,Active,28
+C00820,57,35.03,One year,Mumbai,No,Active,20
+C00829,19,50.26,Month-to-month,Chennai,No,Active,17
+C00105,32,55.51,Month-to-month,Mumbai,Yes,Closed,81
+C00163,36,54.69,Month-to-month,Chennai,No,Active,10
+C00669,16,93.61,Month-to-month,Kolkata,No,Active,10
+C00022,2,117.68,Two year,Delhi,No,Active,13
+C00889,7,81.61,Two year,Pune,No,Active,14
+C00127,65,87.32,Two year,Chennai,No,Active,10
+C00566,20,42.54,One year,Pune,No,Active,10
+C00631,49,82.88,Two year,Mumbai,No,Active,25
+C00896,5,56.99,Month-to-month,Kolkata,No,Active,16
+C00959,51,66.56,Two year,Kolkata,No,Active,4
+C00902,71,31.05,One year,Chennai,No,Active,0
+C00671,58,84.85,Two year,Kolkata,No,Active,7
+C00879,23,58.63,Two year,Chennai,No,Active,8
+C00562,6,51.93,Month-to-month,Delhi,Yes,Closed,99
+C00997,52,91.1,Two year,Delhi,No,Active,11
+C00449,51,64.01,One year,Delhi,No,Active,12
+C00756,39,56.88,One year,Chennai,No,Active,8
+C00656,6,79.35,Month-to-month,Pune,No,Active,8
+C00031,17,96.19,One year,Pune,No,Active,3
+C00646,3,77.25,One year,Chennai,No,Active,3
+C00677,6,48.84,One year,Pune,No,Active,13
+C00644,6,80.34,Two year,Mumbai,Yes,Closed,92
+C00505,59,108.16,Two year,Delhi,No,Active,22
+C00583,41,95.44,Month-to-month,Kolkata,Yes,Closed,81
+C00781,34,78.53,Month-to-month,Pune,No,Active,6
+C00112,30,66.98,Two year,Pune,No,Active,9
+C00406,52,52.9,Month-to-month,Delhi,No,Active,27
+C00958,46,101.85,Two year,Kolkata,No,Active,10
+C00132,9,91.27,Month-to-month,Mumbai,Yes,Closed,73
+C00274,48,115.7,Two year,Kolkata,No,Active,11
+C00995,7,39.44,One year,Mumbai,No,Active,27
+C00945,23,49.18,One year,Mumbai,Yes,Closed,67
+C00702,12,40.22,Month-to-month,Pune,No,Active,19
+C00446,2,25.95,Two year,Kolkata,No,Active,12
+C00152,53,87.21,One year,Kolkata,No,Active,1
+C00713,68,87.62,One year,Pune,No,Active,4
+C00573,45,43.85,Two year,Chennai,No,Active,9
+C00457,15,62.87,Month-to-month,Mumbai,No,Active,6
+C00681,3,71.95,One year,Pune,No,Active,20
+C00067,21,90.23,Month-to-month,Chennai,No,Active,0
+C00984,40,48.23,Month-to-month,Delhi,No,Active,27
+C00261,15,90.06,One year,Pune,Yes,Closed,82
+C00294,69,46.15,Month-to-month,Delhi,No,Active,17
+C00209,40,49.82,Month-to-month,Delhi,Yes,Closed,111
+C00904,51,53.77,One year,Delhi,No,Active,23
+C00911,4,70.67,One year,Delhi,No,Active,12
+C00722,34,89.84,Month-to-month,Mumbai,No,Active,26
+C00150,41,59.8,One year,Mumbai,No,Active,27
+C00855,63,71.36,One year,Chennai,No,Active,20
+C00718,26,54.69,One year,Pune,Yes,Closed,104
+C00159,21,61.17,Two year,Pune,No,Active,28
+C00588,23,66.81,Two year,Mumbai,No,Active,15
+C00877,29,109.54,One year,Chennai,No,Active,24
+C00097,22,57.12,Two year,Chennai,Yes,Closed,108
+C00093,35,42.87,Two year,Mumbai,No,Active,12
+C00333,68,60.66,One year,Pune,No,Active,13
+C00843,14,64.39,Month-to-month,Mumbai,Yes,Closed,82
+C00624,41,77.17,Two year,Mumbai,No,Active,22
+C00279,16,92.44,One year,Delhi,No,Active,15
+C00868,4,88.24,Month-to-month,Kolkata,No,Active,28
+C00186,66,57.82,Two year,Pune,No,Active,7
+C00794,28,64.4,One year,Kolkata,No,Active,27
+C00586,52,89.09,Two year,Chennai,No,Active,8
+C00944,60,44.38,Month-to-month,Kolkata,No,Active,7
+C00565,13,76.47,Month-to-month,Mumbai,No,Active,13
+C00913,10,39.28,Month-to-month,Kolkata,Yes,Closed,61
+C00224,55,53.22,One year,Mumbai,No,Active,4
+C00014,27,84.06,Two year,Pune,No,Active,26
+C00838,26,91.2,Two year,Kolkata,No,Active,4
+C00170,36,65.61,Two year,Delhi,No,Active,28
+C00938,63,63.35,One year,Chennai,Yes,Closed,81
+C00392,30,72.0,Month-to-month,Mumbai,Yes,Closed,107
+C00422,32,47.04,Month-to-month,Mumbai,No,Active,8
+C00927,27,40.68,Month-to-month,Pune,No,Active,15
+C00854,62,76.26,Month-to-month,Kolkata,Yes,Closed,114
+C00668,19,76.61,Month-to-month,Pune,Yes,Closed,92
+C00236,36,76.08,Month-to-month,Chennai,No,Active,29
+C00466,45,75.01,Month-to-month,Mumbai,Yes,Closed,114
+C00291,15,102.46,Two year,Mumbai,No,Active,6
+C00233,16,80.67,One year,Kolkata,No,Active,19
+C00318,5,78.45,Two year,Delhi,Yes,Closed,107
+C00409,57,70.58,Two year,Delhi,No,Active,15
+C00755,10,57.02,Two year,Kolkata,Yes,Closed,115
+C00319,53,57.45,Month-to-month,Chennai,Yes,Closed,116
+C00810,18,69.04,One year,Chennai,No,Active,7
+C00267,23,73.8,Two year,Kolkata,No,Active,22
+C00585,5,71.83,Two year,Pune,No,Active,0
+C00578,67,49.84,Month-to-month,Kolkata,No,Active,8
+C00059,62,93.93,Two year,Kolkata,No,Active,17
+C00975,12,112.12,One year,Pune,No,Active,17
+C00543,2,105.71,One year,Kolkata,No,Active,17
+C00461,37,73.65,Two year,Mumbai,No,Active,27
+C00997,52,93.92,Two year,Delhi,No,Active,11
+C00002,60,90.42,Two year,Mumbai,No,Active,6
+C00982,14,80.01,One year,Chennai,No,Active,13
+C00401,37,106.74,One year,Chennai,No,Active,17
+C00552,35,69.16,Two year,Pune,No,Active,24
+C00371,24,61.13,One year,Kolkata,Yes,Closed,109
+C00399,46,81.37,Two year,Pune,No,Active,5
+C00535,25,92.15,Two year,Chennai,No,Active,21
+C00801,62,66.88,Month-to-month,Delhi,No,Active,1
+C00649,37,60.46,One year,Mumbai,No,Active,1
+C00037,22,50.1,Month-to-month,Pune,Yes,Closed,106
+C00745,38,75.51,Two year,Delhi,No,Active,2
+C00106,21,73.23,Two year,Mumbai,No,Active,29
+C00322,71,61.33,Two year,Pune,No,Active,7
+C00351,22,98.17,One year,Mumbai,Yes,Closed,111
+C00356,3,103.85,One year,Chennai,No,Active,19
+C00251,25,94.09,Month-to-month,Chennai,No,Active,6
+C00774,38,75.37,One year,Kolkata,No,Active,18
+C00390,28,130.48,Two year,Mumbai,No,Active,19
+C00443,61,47.27,Two year,Delhi,No,Active,9
+C00215,46,98.4,One year,Kolkata,No,Active,23
+C00338,49,76.85,Month-to-month,Mumbai,No,Active,25
+C00056,18,57.56,Month-to-month,Delhi,Yes,Closed,108
+C00181,24,81.18,One year,Chennai,No,Active,18
+C00053,71,62.85,One year,Delhi,No,Active,24
+C00909,15,94.01,Two year,Kolkata,No,Active,6
+C00816,7,75.08,One year,Chennai,No,Active,4
+C00346,17,62.26,One year,Chennai,No,Active,11
+C00993,33,73.74,Two year,Mumbai,No,Active,14
+C00151,62,92.15,Month-to-month,Kolkata,Yes,Closed,110
+C00903,38,48.25,One year,Kolkata,No,Active,24
+C00925,17,65.31,One year,Chennai,Yes,Closed,106
+C00230,41,79.12,Month-to-month,Pune,No,Active,11
+C00524,30,78.12,Two year,Chennai,No,Active,16
+C00937,71,52.01,Month-to-month,Chennai,No,Active,17
+C00873,68,69.71,Two year,Delhi,No,Active,14
+C00878,25,57.91,One year,Delhi,No,Active,28
+C00257,62,77.99,One year,Chennai,No,Active,19
+C00388,64,59.16,Two year,Kolkata,No,Active,16
+C00525,17,81.8,One year,Mumbai,No,Active,16
+C00185,64,53.83,Month-to-month,Mumbai,No,Active,2
+C00043,63,74.69,One year,Delhi,Yes,Closed,74
+C00555,30,69.59,Two year,Kolkata,No,Active,4
+C00763,51,75.31,One year,Pune,No,Active,7
+C00142,17,66.85,One year,Mumbai,No,Active,4
+C00720,38,65.28,Two year,Delhi,No,Active,12
+C00810,18,68.71,One year,Chennai,No,Active,7
+C00682,64,109.82,One year,Delhi,No,Active,4
+C00638,26,73.58,Month-to-month,Pune,No,Active,1
+C00610,21,83.81,Month-to-month,Chennai,No,Active,7
+C00746,60,96.42,Month-to-month,Delhi,No,Active,5
+C00329,7,100.22,One year,Pune,No,Active,6
+C00512,44,26.84,Month-to-month,Pune,Yes,Closed,67
+C00760,53,58.14,Month-to-month,Pune,Yes,Closed,102
+C00579,41,51.66,Month-to-month,Kolkata,Yes,Closed,97
+C00698,10,85.74,Month-to-month,Delhi,No,Active,18
+C00587,31,86.18,One year,Mumbai,No,Active,3
+C00733,61,81.34,Month-to-month,Mumbai,Yes,Closed,72
+C00614,58,50.23,Month-to-month,Chennai,No,Active,22
+C00034,58,62.09,Month-to-month,Pune,No,Active,29
+C00967,39,82.29,One year,Chennai,No,Active,23
+C00833,47,76.02,Two year,Delhi,No,Active,11
+C00647,69,50.81,One year,Mumbai,No,Active,1
+C00990,47,89.46,One year,Kolkata,No,Active,29
+C00283,64,81.08,Two year,Chennai,No,Active,11
+C00417,54,52.12,One year,Delhi,No,Active,22
+C00918,27,82.61,Month-to-month,Delhi,No,Active,21
+C00934,5,80.17,One year,Delhi,No,Active,18
+C00114,52,41.13,Two year,Chennai,No,Active,26
+C00718,26,54.7,One year,Pune,Yes,Closed,104
+C00289,30,104.38,Two year,Delhi,No,Active,20
+C00697,34,59.2,Two year,Pune,No,Active,21
+C00744,51,72.07,Two year,Delhi,No,Active,25
+C00271,12,53.82,Two year,Mumbai,No,Active,19
+C00632,70,55.32,Month-to-month,Mumbai,No,Active,17
+C00313,41,49.03,Month-to-month,Chennai,No,Active,10
+C00615,67,81.29,One year,Mumbai,No,Active,22
+C00284,18,67.34,Two year,Chennai,No,Active,7
+C00129,57,81.77,Month-to-month,Kolkata,No,Active,15
+C00395,67,51.34,Month-to-month,Delhi,Yes,Closed,96
+C00326,7,89.62,Two year,Chennai,No,Active,1
+C00502,29,37.01,Month-to-month,Mumbai,No,Active,14
+C00799,16,76.5,One year,Kolkata,No,Active,8
+C00719,51,73.4,Two year,Mumbai,Yes,Closed,103
+C00040,53,49.31,One year,Mumbai,No,Active,2
+C00306,66,81.99,Month-to-month,Chennai,No,Active,15
+C00373,48,55.55,Month-to-month,Chennai,Yes,Closed,82
+C00428,52,60.56,Two year,Pune,No,Active,21
+C00495,48,49.92,Month-to-month,Chennai,No,Active,29
+C00272,64,30.22,Month-to-month,Chennai,No,Active,11
+C00008,71,79.39,One year,Kolkata,No,Active,8
+C00954,51,64.43,Month-to-month,Chennai,No,Active,17
+C00916,69,87.36,Two year,Mumbai,No,Active,28
+C00845,44,65.26,Two year,Mumbai,No,Active,20
+C00397,34,90.9,Month-to-month,Delhi,No,Active,23
+C00414,41,60.3,One year,Mumbai,No,Active,16
+C00821,42,87.33,Two year,Mumbai,Yes,Closed,95
+C00969,14,76.16,Two year,Chennai,No,Active,1
+C00532,38,68.93,One year,Pune,No,Active,29
+C00871,71,70.51,Two year,Pune,No,Active,25
+C00995,7,41.7,One year,Mumbai,No,Active,27
+C00770,7,70.16,Month-to-month,Chennai,Yes,Closed,81
+C00897,11,60.95,Month-to-month,Kolkata,No,Active,1
+C00491,37,93.13,One year,Delhi,Yes,Closed,97
+C00079,51,53.24,Month-to-month,Delhi,No,Active,27
+C00708,46,49.12,Month-to-month,Chennai,No,Active,18
+C00342,45,48.35,One year,Chennai,No,Active,11
+C00692,1,68.98,Month-to-month,Kolkata,Yes,Closed,119
+C00049,34,84.89,Two year,Delhi,No,Active,19
+C00250,20,54.29,Two year,Chennai,No,Active,28
+C00020,70,69.2,One year,Chennai,No,Active,3
+C00569,12,74.81,One year,Delhi,Yes,Closed,118
+C00730,42,51.1,Month-to-month,Kolkata,No,Active,1
+C00135,56,73.63,Two year,Kolkata,Yes,Closed,105
+C00536,45,80.77,Month-to-month,Chennai,No,Active,19
+C00567,2,60.43,Month-to-month,Kolkata,Yes,Closed,71
+C00600,30,99.67,One year,Mumbai,No,Active,17
+C00481,24,98.57,Month-to-month,Mumbai,No,Active,24
+C00033,43,80.34,One year,Delhi,No,Active,12
+C00811,39,64.59,One year,Delhi,No,Active,12
+C00382,68,70.76,Two year,Chennai,No,Active,27
+C00025,12,70.52,Month-to-month,Chennai,Yes,Closed,67
+C00047,24,76.25,One year,Pune,No,Active,16
+C00921,32,63.57,Month-to-month,Chennai,No,Active,3
+C00174,44,107.01,Month-to-month,Kolkata,No,Active,11
+C00029,57,57.42,Two year,Delhi,No,Active,19
+C00571,48,40.24,Two year,Chennai,No,Active,10
+C00153,63,71.56,One year,Pune,No,Active,11
+C00777,59,78.44,Two year,Chennai,No,Active,21
+C00700,60,49.33,One year,Delhi,No,Active,28
+C00905,14,37.71,Month-to-month,Delhi,No,Active,0
+C00161,10,115.53,Month-to-month,Pune,No,Active,18
+C00244,47,55.08,Two year,Pune,No,Active,14
+C00510,36,50.75,One year,Mumbai,No,Active,10
+C00158,49,35.68,One year,Mumbai,No,Active,21
+C00530,14,74.24,Month-to-month,Mumbai,Yes,Closed,118
+C00501,69,68.94,One year,Delhi,No,Active,20
+C00432,34,76.78,Two year,Chennai,No,Active,29
+C00189,50,53.01,Month-to-month,Pune,No,Active,10
+C00404,11,89.24,One year,Chennai,No,Active,12
+C00948,18,81.57,Month-to-month,Delhi,No,Active,11
+C00366,39,79.02,Month-to-month,Mumbai,No,Active,11
+C00734,59,54.45,Month-to-month,Chennai,No,Active,12
+C00054,12,42.64,One year,Kolkata,No,Active,11
+C00584,16,55.03,One year,Chennai,No,Active,3
+C00800,62,63.47,Month-to-month,Kolkata,No,Active,26
+C00154,23,63.94,Month-to-month,Delhi,No,Active,25
+C00024,1,61.85,Two year,Chennai,No,Active,8
+C00298,63,109.0,Month-to-month,Delhi,Yes,Closed,80
+C00556,2,57.18,Two year,Pune,No,Active,29
+C00575,67,55.98,One year,Pune,No,Active,27
+C00018,35,30.6,One year,Pune,No,Active,8
+C00886,67,22.85,Two year,Mumbai,No,Active,10
+C00254,20,117.12,One year,Kolkata,No,Active,29
+C00225,30,56.3,Month-to-month,Chennai,Yes,Closed,63
+C00599,55,55.92,Month-to-month,Kolkata,No,Active,5
+C00419,67,78.14,Month-to-month,Mumbai,No,Active,22
+C00753,29,57.54,Two year,Mumbai,No,Active,6
+C00933,34,83.33,Month-to-month,Mumbai,No,Active,17
+C00222,37,99.09,One year,Pune,No,Active,28
+C00370,47,65.16,One year,Pune,No,Active,13
+C00424,47,40.71,One year,Delhi,No,Active,19
+C00218,15,109.89,Month-to-month,Mumbai,Yes,Closed,86
+C00133,35,56.95,One year,Delhi,No,Active,28
+C00706,42,46.01,Two year,Kolkata,No,Active,5
+C00171,11,81.3,One year,Mumbai,Yes,Closed,76
+C00442,2,58.2,One year,Chennai,No,Active,28
+C00785,28,58.33,Two year,Delhi,No,Active,4
+C00286,28,97.6,Month-to-month,Kolkata,No,Active,17
+C00066,20,56.42,One year,Mumbai,No,Active,11
+C00453,63,79.5,One year,Mumbai,No,Active,15
+C00785,28,58.48,Two year,Delhi,No,Active,4
+C00071,36,75.06,One year,Mumbai,No,Active,22
+C00783,62,92.19,Two year,Delhi,No,Active,15
+C00412,44,92.44,Two year,Mumbai,No,Active,10
+C00082,6,75.13,Month-to-month,Pune,No,Active,24
+C00156,17,69.6,Two year,Mumbai,No,Active,15
+C00258,55,63.32,Two year,Chennai,No,Active,20
+C00015,60,94.74,One year,Chennai,No,Active,26
+C00928,16,57.13,One year,Pune,No,Active,22
+C00535,25,89.72,Two year,Chennai,No,Active,21
+C00729,3,57.58,Two year,Pune,Yes,Closed,66
+C00451,18,108.9,Two year,Mumbai,No,Active,19
+C00726,21,68.32,One year,Delhi,No,Active,29
+C00404,11,90.43,One year,Chennai,No,Active,12
+C00885,20,72.54,Month-to-month,Kolkata,No,Active,3
+C00490,60,97.16,Two year,Chennai,No,Active,26
+C00017,35,92.25,One year,Kolkata,No,Active,2
+C00953,33,57.43,Month-to-month,Delhi,No,Active,25
+C00693,19,71.35,Month-to-month,Kolkata,No,Active,25
+C00364,71,95.63,Month-to-month,Pune,No,Active,24
+C00629,32,85.83,Two year,Delhi,No,Active,27
+C00459,7,37.42,Two year,Pune,No,Active,12
+C00104,64,81.9,Two year,Kolkata,No,Active,26
+C00268,62,37.21,One year,Delhi,No,Active,14
+C00538,1,63.34,Two year,Chennai,No,Active,17
+C00238,46,49.47,Two year,Kolkata,No,Active,5
+C00857,21,43.62,One year,Pune,No,Active,4
+C00661,20,86.97,Month-to-month,Chennai,No,Active,22
+C00241,3,91.23,Two year,Mumbai,No,Active,18
+C00430,16,109.09,Month-to-month,Kolkata,No,Active,11
+C00311,23,68.48,Month-to-month,Delhi,Yes,Closed,113
+C00203,33,77.0,Month-to-month,Kolkata,No,Active,14
+C00950,48,48.94,Two year,Mumbai,No,Active,21
+C00595,49,90.79,Two year,Delhi,No,Active,7
+C00630,51,44.86,One year,Mumbai,Yes,Closed,107
+C00096,16,50.71,One year,Delhi,No,Active,29
+C00467,33,71.32,One year,Chennai,No,Active,13
+C00951,7,59.17,Two year,Delhi,No,Active,9
+C00492,16,85.31,Month-to-month,Delhi,No,Active,11
+C00166,32,34.71,Month-to-month,Pune,No,Active,0
+C00812,54,67.76,Month-to-month,Mumbai,No,Active,3
+C00701,15,34.8,Two year,Mumbai,No,Active,11
+C00694,12,86.92,Month-to-month,Delhi,Yes,Closed,106
+C00009,31,71.36,Two year,Chennai,No,Active,16
+C00604,40,40.02,One year,Delhi,No,Active,7
+C00315,20,74.44,Two year,Delhi,No,Active,0
+C00361,18,61.16,Two year,Kolkata,Yes,Closed,98
+C00138,32,68.5,One year,Chennai,No,Active,22
+C00276,39,64.85,One year,Mumbai,No,Active,0
+C00384,42,74.92,Month-to-month,Mumbai,Yes,Closed,87
+C00568,4,26.95,One year,Mumbai,No,Active,7
+C00968,41,94.71,One year,Delhi,No,Active,12
+C00088,23,89.35,Month-to-month,Kolkata,Yes,Closed,88
+C00971,36,27.23,Two year,Pune,No,Active,28
+C00280,65,63.13,Two year,Delhi,No,Active,12
+C00651,52,62.94,Two year,Delhi,No,Active,1
+C00460,53,101.94,Two year,Mumbai,No,Active,15
+C00824,50,41.41,Month-to-month,Pune,Yes,Closed,117
+C00300,61,88.1,Two year,Kolkata,No,Active,16
+C00766,8,77.22,Month-to-month,Mumbai,No,Active,9
+C00202,52,54.67,Month-to-month,Delhi,No,Active,1
+C00402,49,46.16,One year,Delhi,No,Active,25
+C00340,17,66.32,One year,Kolkata,No,Active,1
+C00365,49,71.5,One year,Kolkata,No,Active,15
+C00023,34,68.68,Month-to-month,Mumbai,No,Active,2
+C00345,39,77.87,Month-to-month,Delhi,No,Active,28
+C00676,31,73.79,One year,Pune,No,Active,16
+C00059,62,93.39,Two year,Kolkata,No,Active,17
+C00334,44,87.36,One year,Delhi,No,Active,13
+C00310,27,82.82,One year,Kolkata,No,Active,13
+C00517,69,81.77,Month-to-month,Delhi,Yes,Closed,93
+C00640,62,78.92,One year,Delhi,No,Active,7
+C00353,4,85.96,Month-to-month,Chennai,No,Active,10
+C00735,66,120.41,Two year,Pune,No,Active,17
+C00437,32,77.26,Two year,Kolkata,No,Active,7
+C00240,51,80.07,One year,Chennai,No,Active,28
+C00666,32,87.37,Two year,Chennai,No,Active,10
+C00318,5,80.02,Two year,Delhi,Yes,Closed,107
+C00148,34,57.0,Two year,Pune,No,Active,28
+C00262,65,86.44,One year,Chennai,No,Active,25
+C00098,13,82.69,Two year,Chennai,No,Active,29
+C00946,1,61.11,One year,Kolkata,No,Active,14
+C00496,21,84.55,Month-to-month,Chennai,No,Active,5
+C00988,18,68.97,Month-to-month,Chennai,No,Active,21
+C00275,63,97.79,One year,Kolkata,No,Active,1
+C00089,58,63.58,Two year,Kolkata,No,Active,15
+C00714,11,69.62,Month-to-month,Kolkata,No,Active,10
+C00515,54,72.03,Month-to-month,Kolkata,No,Active,23
+C00890,31,42.44,One year,Chennai,No,Active,14
+C00331,25,75.84,One year,Kolkata,No,Closed,22
+C00866,8,52.39,Two year,Mumbai,No,Active,6
+C00433,52,62.61,Month-to-month,Kolkata,No,Active,28
+C00335,44,56.18,Month-to-month,Kolkata,Yes,Closed,75
+C00926,1,94.23,Two year,Mumbai,No,Active,7
+C00486,58,52.66,One year,Pune,No,Active,22
+C00658,38,100.03,One year,Kolkata,Yes,Closed,82
+C00814,8,68.43,Month-to-month,Kolkata,No,Active,28
+C00531,69,77.63,One year,Chennai,No,Active,10
+C00957,13,74.52,Two year,Pune,Yes,Closed,105
+C00260,67,112.43,One year,Delhi,No,Active,13
+C00305,25,94.59,Month-to-month,Kolkata,No,Active,23
+C00898,45,65.09,One year,Delhi,No,Active,26
+C00702,12,38.7,Month-to-month,Pune,No,Active,19
+C00771,58,85.86,Month-to-month,Pune,No,Active,1
+C00757,14,45.83,Two year,Mumbai,No,Active,2
+C00196,21,68.24,One year,Kolkata,No,Active,24
+C00140,5,25.69,Two year,Delhi,No,Active,3
+C00594,11,71.5,Two year,Chennai,No,Active,21
+C00122,45,68.02,One year,Delhi,No,Active,12
+C00494,16,56.09,One year,Kolkata,No,Active,8
+C00110,10,66.52,Month-to-month,Chennai,No,Active,1
+C00084,64,104.46,Two year,Delhi,No,Active,18
+C00846,60,84.3,Two year,Kolkata,No,Active,26
+C00513,6,69.26,Two year,Delhi,No,Active,29
+C00691,41,47.88,One year,Chennai,No,Active,22
+C00482,29,67.3,One year,Pune,No,Active,12
+C00868,4,86.92,Month-to-month,Kolkata,No,Active,28
+C00611,20,91.16,Two year,Mumbai,No,Active,22
+C00793,39,68.98,Two year,Pune,No,Active,13
+C00074,37,114.78,Two year,Chennai,Yes,Closed,79
+C00799,16,76.79,One year,Kolkata,No,Active,8
+C00931,16,38.08,Two year,Kolkata,No,Active,8
+C00273,30,80.81,Month-to-month,Kolkata,Yes,Closed,93
+C00791,37,15.09,Month-to-month,Pune,No,Active,26
+C00396,42,61.15,One year,Pune,Yes,Closed,92
+C00154,23,62.59,Month-to-month,Delhi,No,Active,25
+C00512,44,23.11,Month-to-month,Pune,Yes,Closed,67
+C00191,26,57.09,Two year,Chennai,No,Active,29
+C00797,31,63.57,One year,Pune,No,Active,20
+C00013,11,48.85,One year,Kolkata,No,Active,7
+C00187,43,92.54,Two year,Mumbai,No,Active,14
+C00050,30,85.5,One year,Mumbai,No,Active,0
+C00038,25,49.11,Month-to-month,Pune,No,Active,28
+C00418,39,24.9,One year,Kolkata,No,Active,28
+C00838,26,90.12,Two year,Kolkata,No,Active,4
+C00208,25,74.03,Month-to-month,Mumbai,Yes,Closed,111
+C00375,32,70.2,Month-to-month,Delhi,Yes,Closed,117
+C00463,33,48.49,Month-to-month,Mumbai,No,Active,7
+C00470,35,44.67,Two year,Chennai,No,Active,25
+C00517,69,78.48,Month-to-month,Delhi,Yes,Closed,93
+C00075,45,98.6,One year,Kolkata,No,Active,1
+C00248,48,76.73,Two year,Pune,No,Active,7
+C00559,2,78.55,One year,Pune,No,Active,10
+C00302,53,84.09,Two year,Mumbai,Yes,Closed,118
+C00582,63,66.61,Two year,Delhi,No,Active,17
+C00944,60,46.02,Month-to-month,Kolkata,No,Active,7
+C00335,44,56.58,Month-to-month,Kolkata,Yes,Closed,75
+C00737,19,96.09,Month-to-month,Mumbai,No,Active,20
+C00798,35,48.85,One year,Kolkata,No,Active,18
+C00011,8,72.3,Month-to-month,Mumbai,Yes,Closed,116
+C00966,22,68.19,Two year,Delhi,No,Active,25
+C00776,50,80.5,Month-to-month,Pune,No,Active,5
+C00485,18,66.7,Two year,Pune,No,Active,4
+C00462,54,95.62,Month-to-month,Chennai,Yes,Closed,67
+C00538,1,63.7,Two year,Chennai,No,Active,17
+C00627,21,77.19,Two year,Mumbai,No,Active,9
+C00281,65,70.68,One year,Delhi,No,Active,28
+C00253,28,41.66,Month-to-month,Delhi,No,Active,15
+C00707,71,7.13,Month-to-month,Mumbai,Yes,Closed,61
+C00073,66,75.97,Two year,Chennai,No,Active,9
+C00528,49,63.08,Two year,Pune,No,Active,16
+C00223,43,77.52,Two year,Kolkata,No,Active,14
+C00577,57,84.99,Two year,Kolkata,Yes,Closed,89
+C00672,11,70.88,One year,Kolkata,No,Active,21
+C00932,10,81.91,One year,Delhi,No,Active,9
+C00219,8,67.68,Month-to-month,Delhi,No,Active,27
+C00425,42,49.46,Month-to-month,Kolkata,Yes,Closed,69
+C00369,11,103.55,Two year,Chennai,No,Active,0
+C00881,10,71.34,Month-to-month,Chennai,No,Active,10
+C00069,57,57.01,Two year,Delhi,No,Active,18
+C00769,48,92.43,Two year,Pune,No,Active,23
+C00580,60,82.11,Two year,Pune,No,Active,2
+C00021,2,55.46,Month-to-month,Delhi,Yes,Closed,68
+C00077,37,63.64,Two year,Kolkata,No,Active,18
+C00547,40,75.15,Month-to-month,Chennai,No,Active,27
+C00916,69,87.56,Two year,Mumbai,No,Active,28
+C00748,68,85.98,Two year,Delhi,No,Active,5
+C00405,31,81.55,Month-to-month,Pune,No,Active,1
+C00950,48,48.02,Two year,Mumbai,No,Active,21
+C00826,44,57.82,Two year,Delhi,No,Active,24
+C00125,52,81.44,Two year,Delhi,No,Active,26
+C00228,22,96.76,One year,Kolkata,No,Active,23
+C00757,14,44.34,Two year,Mumbai,No,Active,2
+C00042,39,74.39,One year,Chennai,No,Active,10
+C00516,8,48.45,Two year,Pune,No,Active,3
+C00572,56,91.71,Month-to-month,Mumbai,No,Active,22
+C00576,19,102.03,Month-to-month,Mumbai,Yes,Closed,92
+C00120,45,70.0,One year,Delhi,No,Active,20
+C00621,45,89.9,One year,Mumbai,No,Active,26
+C00767,27,84.32,One year,Pune,No,Active,4
+C00743,37,81.16,One year,Pune,No,Active,2
+C00374,58,58.11,One year,Kolkata,No,Active,13
+C00205,60,48.94,One year,Pune,No,Active,6
+C00316,63,69.46,Month-to-month,Delhi,No,Active,13
+C00111,59,70.94,One year,Chennai,Yes,Closed,69
+C00006,57,74.17,Two year,Kolkata,No,Active,27
+C00078,38,77.92,Two year,Mumbai,Yes,Closed,94
+C00802,13,64.16,Month-to-month,Pune,No,Active,1
+C00914,49,47.22,One year,Chennai,No,Active,17
+C00844,24,83.08,One year,Pune,No,Active,23
+C00493,24,41.57,Two year,Pune,No,Active,2
+C00983,67,77.14,One year,Chennai,No,Active,12
+C00500,27,40.12,Two year,Delhi,No,Active,10
+C00981,13,54.49,Two year,Pune,No,Active,26
+C00940,39,71.91,One year,Delhi,No,Active,28
+C00259,22,55.45,One year,Delhi,No,Active,16
+C00282,34,76.01,Month-to-month,Pune,No,Active,6
+C00634,55,65.45,One year,Pune,No,Active,20
+C00590,71,35.22,One year,Pune,No,Active,8
+C00160,19,85.09,Month-to-month,Pune,No,Active,26
+C00474,1,100.94,One year,Pune,No,Active,7
+C00455,22,84.45,Two year,Delhi,No,Active,2
+C00320,1,99.31,Two year,Chennai,No,Active,12
+C00786,40,102.73,Month-to-month,Mumbai,No,Active,7
+C00434,69,58.07,Two year,Mumbai,No,Active,20
+C00663,27,74.8,Two year,Pune,No,Active,2
+C00236,36,77.33,Month-to-month,Chennai,No,Active,29
+C00299,26,56.63,One year,Delhi,No,Active,29
+C00464,12,48.34,Two year,Delhi,Yes,Closed,115
+C00436,57,89.37,Month-to-month,Delhi,Yes,Closed,111
+C00920,43,70.49,One year,Delhi,No,Active,20
+C00675,51,67.69,Month-to-month,Mumbai,Yes,Closed,114
+C00101,10,47.67,One year,Chennai,No,Active,12
+C00908,45,49.64,One year,Chennai,No,Active,16
+C00438,46,66.42,Month-to-month,Mumbai,No,Active,2
+C00325,35,54.19,Two year,Mumbai,No,Active,22
+C00403,61,100.57,Month-to-month,Mumbai,Yes,Closed,100
+C00265,15,95.55,Month-to-month,Delhi,No,Active,20
+C00564,36,50.6,Month-to-month,Chennai,No,Active,18
+C00602,8,75.8,One year,Kolkata,No,Active,14
+C00292,24,80.85,Two year,Pune,No,Active,3
+C00813,59,67.9,Month-to-month,Mumbai,Yes,Closed,81
+C00278,16,87.75,Month-to-month,Delhi,No,Active,12
+C00655,17,64.1,Two year,Mumbai,No,Active,3
+C00972,57,71.41,One year,Chennai,No,Active,2
+C00732,7,62.83,One year,Kolkata,No,Active,27
+C00711,1,100.39,Two year,Kolkata,Yes,Closed,114
+C00553,56,78.62,One year,Chennai,No,Active,17
+C00961,26,81.19,One year,Chennai,No,Active,24
+C00951,7,59.57,Two year,Delhi,No,Active,9
+C00654,37,98.32,Two year,Kolkata,No,Active,28
+C00876,5,43.43,One year,Chennai,Yes,Closed,116
+C00231,59,43.37,Two year,Pune,No,Active,12
+C00245,13,48.58,Two year,Delhi,No,Active,1
+C00825,3,105.7,Month-to-month,Delhi,Yes,Closed,81
+C00167,67,81.01,One year,Delhi,No,Active,20
+C00502,29,36.89,Month-to-month,Mumbai,No,Active,14
+C00332,27,92.38,Month-to-month,Pune,No,Active,23
+C00670,27,107.81,Month-to-month,Pune,No,Active,6
+C00711,1,100.13,Two year,Kolkata,Yes,Closed,114
+C00775,39,84.51,Month-to-month,Delhi,Yes,Closed,83
+C00426,65,54.99,Two year,Kolkata,No,Active,0
+C00541,24,75.96,Month-to-month,Pune,Yes,Closed,118
+C00750,53,48.09,Month-to-month,Mumbai,Yes,Closed,69
+C00762,54,75.86,Month-to-month,Delhi,No,Active,5
+C00162,1,71.23,Two year,Pune,No,Active,17
+C00149,71,62.09,One year,Chennai,No,Active,16
+C00226,34,58.81,Two year,Kolkata,No,Active,13
+C00865,51,92.83,One year,Mumbai,No,Active,22
+C00685,25,58.98,Two year,Chennai,Yes,Closed,117
+C00094,41,39.15,Two year,Kolkata,No,Active,17
+C00552,35,68.79,Two year,Pune,No,Active,24
+C00768,36,68.12,One year,Pune,No,Active,6
+C00221,69,62.08,Two year,Mumbai,No,Active,20
+C00597,60,65.28,One year,Mumbai,No,Active,20
+C00900,41,32.2,Two year,Mumbai,No,Active,8
+C00699,27,56.03,Month-to-month,Kolkata,No,Active,23
+C00473,20,56.29,Two year,Delhi,No,Active,29
+C00504,47,77.56,Two year,Mumbai,Yes,Closed,91
+C00601,45,88.17,Two year,Kolkata,No,Active,27
+C00065,37,84.22,One year,Pune,No,Active,28
+C00034,58,60.9,Month-to-month,Pune,No,Active,29
+C00217,14,71.89,One year,Pune,No,Active,5
+C00072,39,87.9,One year,Delhi,No,Active,18
+C00817,65,85.06,Month-to-month,Mumbai,Yes,Closed,70
+C00220,54,35.33,Two year,Delhi,No,Active,19
+C00213,48,75.7,Month-to-month,Delhi,No,Active,13
+C00812,54,67.06,Month-to-month,Mumbai,No,Active,3
+C00907,6,29.71,One year,Delhi,No,Active,12
+C00394,58,72.33,One year,Chennai,No,Active,24
+C00551,47,73.57,Month-to-month,Delhi,Yes,Closed,68
+C00367,5,64.77,One year,Pune,No,Active,16
+C00924,15,34.76,Month-to-month,Delhi,Yes,Closed,102
+C00012,67,63.91,Month-to-month,Delhi,Yes,Closed,95
+C00486,58,52.9,One year,Pune,No,Active,22
+C00343,7,77.89,One year,Mumbai,No,Active,23
+C00198,36,63.91,Two year,Chennai,No,Active,6
+C00725,33,72.91,Month-to-month,Pune,No,Active,23
+C00696,48,77.77,One year,Kolkata,No,Active,10
+C00234,19,43.09,Month-to-month,Kolkata,Yes,Closed,61
+C00695,45,106.79,Month-to-month,Chennai,Yes,Closed,116
+C00420,16,80.38,Two year,Kolkata,No,Active,7
+C00943,6,42.96,Month-to-month,Kolkata,Yes,Closed,77
+C00691,41,46.83,One year,Chennai,No,Active,22
+C00191,26,55.62,Two year,Chennai,No,Active,29
+C00608,27,76.01,Two year,Mumbai,Yes,Closed,102
+C00973,11,70.52,Month-to-month,Chennai,Yes,Closed,72
+C00242,9,81.42,Two year,Mumbai,No,Active,12
+C00297,41,77.94,Two year,Pune,No,Active,1
+C00063,25,63.9,One year,Pune,No,Active,12
+C00734,59,56.11,Month-to-month,Chennai,No,Active,12
+C00964,30,53.33,Two year,Mumbai,No,Active,0
+C00607,52,51.71,One year,Delhi,Yes,Closed,109
+C00013,11,53.24,One year,Kolkata,No,Active,7
+C00839,6,40.04,Month-to-month,Delhi,Yes,Closed,81
+C00435,57,26.27,Two year,Delhi,No,Active,13
+C00017,35,96.16,One year,Kolkata,No,Active,2
+C00764,17,55.14,Two year,Kolkata,No,Active,18
+C00721,65,48.47,Month-to-month,Pune,Yes,Closed,69
+C00758,31,39.99,Month-to-month,Chennai,No,Active,16
+C00779,37,53.87,Month-to-month,Mumbai,Yes,Closed,111
+C00348,71,65.21,One year,Mumbai,No,Active,3
+C00207,48,97.66,Month-to-month,Delhi,No,Active,6
+C00090,56,70.1,Month-to-month,Pune,No,Active,21
+C00307,57,74.09,One year,Chennai,No,Active,5
+C00341,43,44.58,Month-to-month,Mumbai,No,Active,16
+C00380,14,22.44,Month-to-month,Mumbai,No,Active,24
+C00929,6,59.42,Month-to-month,Mumbai,Yes,Closed,88
+C00344,56,106.88,Two year,Mumbai,Yes,Closed,99
+C00471,19,69.03,Month-to-month,Delhi,No,Active,20
+C00395,67,53.57,Month-to-month,Delhi,Yes,Closed,96
+C00863,68,84.66,Month-to-month,Kolkata,No,Active,18
+C00639,49,82.32,Month-to-month,Delhi,No,Active,29
+C00551,47,74.31,Month-to-month,Delhi,Yes,Closed,68
+C00598,45,73.77,Two year,Mumbai,No,Active,25
+C00032,51,96.81,Two year,Pune,No,Active,27
+C00372,18,91.92,Two year,Chennai,No,Active,2
+C00657,21,80.12,Month-to-month,Pune,Yes,Closed,96
+C00172,18,73.42,One year,Delhi,Yes,Closed,102
+C00408,56,60.58,One year,Delhi,No,Active,3
+C00671,58,84.06,Two year,Kolkata,No,Active,7
+C00200,18,50.46,Month-to-month,Pune,Yes,Closed,119
+C00860,24,81.59,Two year,Pune,Yes,Closed,93
+C00709,30,64.03,One year,Delhi,No,Active,28
+C00035,11,64.89,One year,Delhi,No,Active,3
+C00255,18,70.96,Month-to-month,Kolkata,No,Active,11
+C00489,57,77.34,Two year,Pune,No,Active,26
+C00331,25,76.53,One year,Kolkata,No,Closed,22
+C00212,15,139.08,One year,Chennai,No,Active,4
+C00133,35,56.96,One year,Delhi,No,Active,28
+C00060,46,51.84,Two year,Mumbai,Yes,Closed,107
+C00690,20,81.82,One year,Chennai,No,Active,2
+C00026,45,29.94,One year,Delhi,No,Active,26
+C00100,71,73.93,Month-to-month,Delhi,No,Active,15
+C00974,29,73.66,Month-to-month,Kolkata,No,Active,25
+C00776,50,81.51,Month-to-month,Pune,No,Active,5
+C00788,13,62.84,Month-to-month,Kolkata,Yes,Closed,98
+C00520,35,70.13,One year,Pune,No,Active,21
+C00363,41,52.69,Two year,Delhi,No,Active,2
+C00309,63,68.43,Month-to-month,Delhi,Yes,Closed,62
+C00795,47,74.94,One year,Pune,No,Active,29
+C00828,5,87.09,Month-to-month,Pune,Yes,Closed,72
+C00544,59,87.74,Two year,Mumbai,No,Active,29
+C00939,70,113.07,One year,Delhi,No,Active,8
+C00441,14,38.91,Two year,Mumbai,No,Active,20
+C00647,69,52.04,One year,Mumbai,No,Active,1
+C00368,6,54.76,Two year,Delhi,No,Active,22
+C00476,17,95.4,Two year,Pune,No,Active,21
+C00537,50,71.24,One year,Chennai,No,Active,18
+C00062,20,49.32,One year,Kolkata,No,Active,23
+C00483,7,84.93,One year,Mumbai,Yes,Closed,92
+C00108,43,66.7,Two year,Kolkata,No,Active,23
+C00052,70,64.89,One year,Chennai,No,Active,0
+C00242,9,82.14,Two year,Mumbai,No,Active,12
+C00035,11,65.21,One year,Delhi,No,Active,3
+C00738,37,85.9,Month-to-month,Pune,No,Active,11
+C00120,45,71.22,One year,Delhi,No,Active,20
+C00156,17,73.7,Two year,Mumbai,No,Active,15
+C00496,21,82.92,Month-to-month,Chennai,No,Active,5
+C00044,32,104.02,Month-to-month,Kolkata,No,Active,0
+C00836,57,77.36,Two year,Delhi,No,Active,19
+C00076,31,63.85,Two year,Kolkata,No,Active,11
+C00368,6,56.81,Two year,Delhi,No,Active,22
+C00906,42,55.32,One year,Chennai,No,Active,21
+C00267,23,75.67,Two year,Kolkata,No,Active,22
+C00728,17,71.41,Two year,Chennai,No,Active,26
+C00444,58,105.43,One year,Kolkata,No,Active,20
+C00503,49,80.58,One year,Pune,No,Active,3
+C00677,6,47.5,One year,Pune,No,Active,13
+C00494,16,55.32,One year,Kolkata,No,Active,8
+C00285,49,67.6,Month-to-month,Kolkata,Yes,Closed,78
+C00295,27,56.21,One year,Chennai,No,Active,28
+C00625,34,105.62,Month-to-month,Chennai,No,Active,22
+C00277,5,70.18,Two year,Delhi,No,Active,2
+C00559,2,75.22,One year,Pune,No,Active,10
+C00484,23,54.96,One year,Chennai,No,Active,19
+C00182,37,81.17,Month-to-month,Pune,No,Active,21
+C00970,5,61.09,One year,Delhi,No,Active,14
+C00194,60,77.14,Two year,Mumbai,No,Active,21
+C00684,1,56.68,Two year,Kolkata,No,Active,11
+C00659,31,34.58,Two year,Chennai,No,Active,3
+C00036,17,53.92,One year,Pune,No,Active,19
+C00002,60,85.11,Two year,Mumbai,No,Active,6
+C00754,62,57.57,Month-to-month,Delhi,No,Active,20
+C00508,26,86.36,Month-to-month,Chennai,No,Active,23
+C00497,45,73.41,Month-to-month,Delhi,Yes,Closed,105
+C00308,56,74.52,One year,Mumbai,No,Active,5
+C00141,24,65.61,One year,Kolkata,No,Active,20
+C00864,54,68.08,One year,Delhi,No,Active,23
+C00183,44,57.14,One year,Kolkata,No,Active,22
+C00175,15,66.13,Month-to-month,Pune,No,Active,2
+C00446,2,25.83,Two year,Kolkata,No,Active,12
+C00912,47,49.94,Month-to-month,Kolkata,No,Active,25
+C00848,16,43.88,Two year,Mumbai,No,Active,25
+C00511,51,76.66,One year,Pune,No,Active,8
+C00731,71,37.54,One year,Kolkata,No,Active,24
+C00996,24,92.45,Two year,Delhi,Yes,Closed,113
+C00887,25,107.62,Month-to-month,Delhi,Yes,Closed,115
+C00117,6,66.69,One year,Chennai,No,Active,1
+C00119,55,64.15,Two year,Chennai,No,Active,2
+C00113,19,69.37,Month-to-month,Kolkata,Yes,Closed,86
+C00545,11,56.43,Two year,Delhi,No,Active,18
+C00165,16,81.04,Month-to-month,Kolkata,Yes,Closed,87
+C00184,2,80.94,One year,Delhi,No,Active,20
+C00274,48,112.4,Two year,Kolkata,No,Active,11
+C00818,47,43.19,Month-to-month,Mumbai,No,Active,7
+C00704,58,46.44,One year,Pune,No,Active,28
+C00433,52,65.65,Month-to-month,Kolkata,No,Active,28
+C00383,71,70.87,Month-to-month,Mumbai,Yes,Closed,61
+C00561,15,105.19,Two year,Delhi,No,Active,12
+C00862,45,7.79,Month-to-month,Chennai,No,Active,29
+C00094,41,38.11,Two year,Kolkata,No,Active,17
+C00176,18,85.52,Two year,Mumbai,No,Active,0
+C00379,62,76.72,One year,Mumbai,No,Active,17
+C00104,64,83.32,Two year,Kolkata,No,Active,26
+C00519,7,98.01,Month-to-month,Pune,Yes,Closed,67
+C00830,32,59.07,Month-to-month,Kolkata,No,Active,25
+C00507,57,61.54,One year,Mumbai,No,Active,15
+C00413,18,68.38,One year,Pune,No,Active,13
+C00622,56,56.45,Month-to-month,Kolkata,No,Active,14
+C00872,10,80.85,Two year,Chennai,No,Active,19
+C00858,9,70.24,One year,Chennai,No,Active,26
+C00641,46,67.95,Month-to-month,Pune,Yes,Closed,64
+C00258,55,62.65,Two year,Chennai,No,Active,20
+C00834,29,102.13,One year,Kolkata,No,Active,1
+C00662,67,100.92,Two year,Kolkata,No,Active,21
+C00337,28,54.01,Month-to-month,Pune,Yes,Closed,86
+C00398,12,79.44,Two year,Chennai,No,Active,8
+C00605,3,69.85,One year,Pune,Yes,Closed,113
+C00480,34,36.05,Two year,Mumbai,No,Active,5
+C00917,47,88.05,Two year,Chennai,No,Active,16
+C00006,57,73.35,Two year,Kolkata,No,Active,27
+C00875,8,60.76,Month-to-month,Chennai,Yes,Closed,71
+C00659,31,35.87,Two year,Chennai,No,Active,3
+C00472,21,59.53,Month-to-month,Chennai,Yes,Closed,94
+C00789,22,75.75,Two year,Mumbai,No,Active,0
+C00256,31,77.69,Month-to-month,Pune,No,Active,29
+C00968,41,95.1,One year,Delhi,No,Active,12
+C00952,61,75.44,Two year,Mumbai,No,Active,28
