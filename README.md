@@ -7,31 +7,6 @@
   <a href="https://github.com/shalininadar66/Data-Audit"><strong>GitHub Repository</strong></a>
 </p>
 
----
-
-## Table of Contents
-
-- [Overview](#overview)
-- [Live Application](#live-application)
-- [Key Features](#key-features)
-- [How It Works](#how-it-works)
-- [API Endpoints](#api-endpoints)
-- [Technology Stack](#technology-stack)
-- [System Architecture](#system-architecture)
-- [Installation and Local Setup](#installation-and-local-setup)
-- [Deployment](#deployment)
-- [Scoring Methodology](#scoring-methodology)
-- [Testing and Validation](#testing-and-validation)
-- [Limitations](#limitations)
-- [Future Enhancements](#future-enhancements)
-- [Project Structure](#project-structure)
-- [Who Can Use Data Audit?](#who-can-use-data-audit)
-- [Contributing](#contributing)
-- [Author](#author)
-- [License](#license)
-
----
-
 ## Overview
 
 Data Audit is a web application designed to help users understand the quality, structure, and Machine Learning readiness of CSV datasets. Users can upload a dataset through a simple interface and receive an automated audit report containing dataset statistics, data quality indicators, potential leakage signals, and recommendations for suitable Machine Learning tasks and models. The complete report can be downloaded as a professionally formatted PDF document for sharing, documentation, or record-keeping.
@@ -474,11 +449,5 @@ Suggestions, bug reports, and improvements are welcome.
 BSc Data Science Student
 
 GitHub: https://github.com/shalininadar66
-
-## License
-
-No license has been specified here. If you intend to let others reuse, modify, or distribute this project, consider adding an appropriate open-source license file to the repository.
-
----
 
 **Data Audit — Understand your data before you build your models.**
